@@ -35,7 +35,7 @@ Each indicator keeps its own latest period; nothing is forced onto a common year
 
 ## Dashboard
 
-Five pages: Overview, Employment & Education, Housing & Economic Vulnerability, Access to Support Services, Data & Methods. Slicers (age group, gender, population group) only filter the visuals they are compatible with.
+Five pages: Overview, Work & School, Income & Housing, Support Services, Data & Methods. Slicers (age group, gender, population group) only filter the visuals they are compatible with.
 
 ![Overview](powerbi/screenshots/01_overview.png)
 
