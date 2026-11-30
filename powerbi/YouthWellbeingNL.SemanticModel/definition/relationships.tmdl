@@ -1,0 +1,15 @@
+relationship 520a564e-0179-5b6e-b65e-f969bdb00312
+	fromColumn: NEET.geo
+	toColumn: Geography.geo
+
+relationship 8cd73ecd-b91b-5e45-9fcf-5d74a9ab5080
+	fromColumn: Labour.geo
+	toColumn: Geography.geo
+
+relationship 4d2af754-9bf2-5643-a94d-502ebd6f1d12
+	fromColumn: 'Low Income'.geo
+	toColumn: Geography.geo
+
+relationship 351689fb-9824-5004-a11d-b34e462a0862
+	fromColumn: IYS.geo
+	toColumn: Geography.geo

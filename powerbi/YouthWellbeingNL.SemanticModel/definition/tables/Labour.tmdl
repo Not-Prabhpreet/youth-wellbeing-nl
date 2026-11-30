@@ -1,0 +1,105 @@
+table Labour
+	lineageTag: 92ccd9d8-dec0-5faa-834e-40d170836ef7
+
+	column year
+		dataType: int64
+		lineageTag: 66626f0c-9968-539d-aedc-eb0786f17d41
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column geo
+		dataType: string
+		lineageTag: 75cdb2a7-96f0-52ab-be26-99cdf809b00e
+		summarizeBy: none
+		sourceColumn: geo
+
+		annotation SummarizationSetBy = User
+
+	column age_group
+		dataType: string
+		lineageTag: ef7a68b7-5ccf-5ee4-ab6a-3f623dbdbc81
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = User
+
+	column gender
+		dataType: string
+		lineageTag: 7aa15e41-d1e8-57e2-87aa-b477610968c7
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = User
+
+	column characteristic
+		dataType: string
+		lineageTag: 95ad6213-40f3-5fb1-b79a-05999a7c45e8
+		summarizeBy: none
+		sourceColumn: characteristic
+
+		annotation SummarizationSetBy = User
+
+	column indicator_id
+		dataType: string
+		lineageTag: 04913aa1-35cb-5769-a010-eaf3830efa49
+		summarizeBy: none
+		sourceColumn: indicator_id
+
+		annotation SummarizationSetBy = User
+
+	column value
+		dataType: double
+		formatString: 0.0
+		lineageTag: cf8b5974-073d-54b6-94da-e4cb9afcd2be
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = User
+
+	column unit
+		dataType: string
+		lineageTag: fd6473e0-3ab2-5d48-b069-7ebdbc8a0582
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = User
+
+	column value_status
+		dataType: string
+		lineageTag: 4eeee74c-78eb-5c29-a264-ffac411ec83c
+		summarizeBy: none
+		sourceColumn: value_status
+
+		annotation SummarizationSetBy = User
+
+	column vector
+		dataType: string
+		lineageTag: 69d69ec0-15c6-5a3e-b2ea-d3f60a632a1c
+		summarizeBy: none
+		sourceColumn: vector
+
+		annotation SummarizationSetBy = User
+
+	column source_id
+		dataType: string
+		lineageTag: 15aa19f0-095f-514a-a44d-a179b817ed14
+		summarizeBy: none
+		sourceColumn: source_id
+
+		annotation SummarizationSetBy = User
+
+	partition Labour = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_labour.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"year", "geo", "age_group", "gender", "characteristic", "indicator_id", "value", "unit", "value_status", "vector", "source_id"}),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"year", Int64.Type}, {"geo", type text}, {"age_group", type text}, {"gender", type text}, {"characteristic", type text}, {"indicator_id", type text}, {"value", type number}, {"unit", type text}, {"value_status", type text}, {"vector", type text}, {"source_id", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

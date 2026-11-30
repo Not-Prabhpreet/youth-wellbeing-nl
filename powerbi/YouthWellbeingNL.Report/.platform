@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "YouthWellbeingNL"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d0c631fa-60b0-5d18-b27e-ba364fd6211d"
+  }
+}

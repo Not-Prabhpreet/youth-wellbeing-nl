@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "YouthWellbeingNL"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "81a8e38e-8b4c-5301-9032-2a8f3e42d4d3"
+  }
+}

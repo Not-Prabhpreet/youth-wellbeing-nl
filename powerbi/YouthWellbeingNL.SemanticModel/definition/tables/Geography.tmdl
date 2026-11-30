@@ -1,0 +1,58 @@
+table Geography
+	lineageTag: 2ee0ece3-9ace-543d-a76a-80d22f9fc074
+
+	column geo
+		dataType: string
+		lineageTag: 222707b9-c2d3-529e-b699-4f4eefa395b1
+		summarizeBy: none
+		sourceColumn: geo
+		sortByColumn: geo_sort
+
+		annotation SummarizationSetBy = User
+
+	column geo_code
+		dataType: string
+		lineageTag: bc46561e-0b81-5de2-95f3-482f781a9996
+		summarizeBy: none
+		sourceColumn: geo_code
+		sortByColumn: geo_sort
+
+		annotation SummarizationSetBy = User
+
+	column is_atlantic
+		dataType: int64
+		lineageTag: 26004798-dfbf-5678-8c79-726039aec787
+		summarizeBy: none
+		sourceColumn: is_atlantic
+
+		annotation SummarizationSetBy = User
+
+	column geo_group
+		dataType: string
+		lineageTag: dac83af1-9600-5828-b075-b1bb8b0721e4
+		summarizeBy: none
+		sourceColumn: geo_group
+
+		annotation SummarizationSetBy = User
+
+	column geo_sort
+		dataType: int64
+		lineageTag: 8efa7882-f9b2-5828-b14e-b1e64a5e4d6d
+		summarizeBy: none
+		sourceColumn: geo_sort
+
+		annotation SummarizationSetBy = User
+
+	partition Geography = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_geography.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"geo", "geo_code", "is_atlantic", "geo_group", "geo_sort"}),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"geo", type text}, {"geo_code", type text}, {"is_atlantic", Int64.Type}, {"geo_group", type text}, {"geo_sort", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

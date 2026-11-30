@@ -1,0 +1,80 @@
+table Sources
+	lineageTag: 67b03326-5f4b-5b9c-9e8b-9d925de1d837
+
+	column source_id
+		dataType: string
+		lineageTag: af8a8499-97c0-5bcc-a0d0-b3c75970f9d0
+		summarizeBy: none
+		sourceColumn: source_id
+
+		annotation SummarizationSetBy = User
+
+	column provider
+		dataType: string
+		lineageTag: aa187079-17fa-5930-ba60-2cc6f7ae3367
+		summarizeBy: none
+		sourceColumn: provider
+
+		annotation SummarizationSetBy = User
+
+	column table_id
+		dataType: string
+		lineageTag: 1d326ea8-e359-593f-b960-19b4d4fc7ac5
+		summarizeBy: none
+		sourceColumn: table_id
+
+		annotation SummarizationSetBy = User
+
+	column title
+		dataType: string
+		lineageTag: 9db68266-6bc7-5d97-9397-b839e1e9529d
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = User
+
+	column landing_url
+		dataType: string
+		lineageTag: 8d318c40-b165-5bc6-8a19-d1c435c3e722
+		summarizeBy: none
+		sourceColumn: landing_url
+
+		annotation SummarizationSetBy = User
+
+	column retrieved_utc
+		dataType: string
+		lineageTag: 3d1959c4-67fa-5f3d-aa61-e706d687ab81
+		summarizeBy: none
+		sourceColumn: retrieved_utc
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		lineageTag: f77b6955-2fd6-583e-a5f1-3240894d067c
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = User
+
+	column licence
+		dataType: string
+		lineageTag: 625e1fbf-bbe1-582e-ba1f-73a305ede53a
+		summarizeBy: none
+		sourceColumn: licence
+
+		annotation SummarizationSetBy = User
+
+	partition Sources = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "sources.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"source_id", "provider", "table_id", "title", "landing_url", "retrieved_utc", "status", "licence"}),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"source_id", type text}, {"provider", type text}, {"table_id", type text}, {"title", type text}, {"landing_url", type text}, {"retrieved_utc", type text}, {"status", type text}, {"licence", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

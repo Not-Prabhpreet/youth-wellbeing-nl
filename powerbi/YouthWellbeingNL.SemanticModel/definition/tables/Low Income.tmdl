@@ -1,0 +1,114 @@
+table 'Low Income'
+	lineageTag: 177e4bdd-a731-5c12-bd77-64237f654d6a
+
+	column year
+		dataType: int64
+		lineageTag: 13dde63c-f1c1-5d1b-95a9-c8bbb2aa49b0
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column geo
+		dataType: string
+		lineageTag: ee84e475-0ce2-5714-99c8-0d54a9df324c
+		summarizeBy: none
+		sourceColumn: geo
+
+		annotation SummarizationSetBy = User
+
+	column person_group
+		dataType: string
+		lineageTag: 2b1bb894-81d6-52d4-97f2-272abfc4aba2
+		summarizeBy: none
+		sourceColumn: person_group
+
+		annotation SummarizationSetBy = User
+
+	column income_line
+		dataType: string
+		lineageTag: 1ab785a7-0165-5b03-b21a-e257fb424c14
+		summarizeBy: none
+		sourceColumn: income_line
+
+		annotation SummarizationSetBy = User
+
+	column value_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 669b0a18-6f46-5104-9882-3bed7506b546
+		summarizeBy: none
+		sourceColumn: value_pct
+
+		annotation SummarizationSetBy = User
+
+	column value_status
+		dataType: string
+		lineageTag: 82d9a421-0dfb-59e1-93d9-ad107a06896f
+		summarizeBy: none
+		sourceColumn: value_status
+
+		annotation SummarizationSetBy = User
+
+	column quality_flag
+		dataType: string
+		lineageTag: 022c5647-283c-549e-8167-3606126671a0
+		summarizeBy: none
+		sourceColumn: quality_flag
+
+		annotation SummarizationSetBy = User
+
+	column vector
+		dataType: string
+		lineageTag: f52e313b-5dfb-5ac4-bbcd-cd0c79bf21d5
+		summarizeBy: none
+		sourceColumn: vector
+
+		annotation SummarizationSetBy = User
+
+	column persons
+		dataType: double
+		formatString: #,0
+		lineageTag: d8b05d21-2ab7-5157-9d70-90d812e7df5a
+		summarizeBy: none
+		sourceColumn: persons
+
+		annotation SummarizationSetBy = User
+
+	column quality_label
+		dataType: string
+		lineageTag: 4209de9e-5f2c-5a8b-b366-3229900063a6
+		summarizeBy: none
+		sourceColumn: quality_label
+
+		annotation SummarizationSetBy = User
+
+	column line_short
+		dataType: string
+		lineageTag: 73672de3-6a62-59df-85f5-3e07aa3675e0
+		summarizeBy: none
+		sourceColumn: line_short
+
+		annotation SummarizationSetBy = User
+
+	column source_id
+		dataType: string
+		lineageTag: b4b8ea02-81a0-5ac4-9630-c0637a5191bb
+		summarizeBy: none
+		sourceColumn: source_id
+
+		annotation SummarizationSetBy = User
+
+	partition 'Low Income' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_low_income.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"year", "geo", "person_group", "income_line", "value_pct", "value_status", "quality_flag", "vector", "persons", "quality_label", "line_short", "source_id"}),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"year", Int64.Type}, {"geo", type text}, {"person_group", type text}, {"income_line", type text}, {"value_pct", type number}, {"value_status", type text}, {"quality_flag", type text}, {"vector", type text}, {"persons", type number}, {"quality_label", type text}, {"line_short", type text}, {"source_id", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

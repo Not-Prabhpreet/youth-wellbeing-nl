@@ -1,0 +1,80 @@
+table Findings
+	lineageTag: be90f54f-c28c-5a7e-beb1-a871e51e1a95
+
+	column id
+		dataType: string
+		lineageTag: 6b51c7dc-6480-5bf4-8015-d6fce3ef6fa3
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column title
+		dataType: string
+		lineageTag: 330dfd59-684d-50b2-998a-16c0f75ca299
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = User
+
+	column text
+		dataType: string
+		lineageTag: 231d1094-15c6-5f60-aeef-8dcd343b4736
+		summarizeBy: none
+		sourceColumn: text
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: 3652c97d-1695-5490-911e-1f0d5aa83029
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	column filters
+		dataType: string
+		lineageTag: 4b5162fc-e38d-5c99-8d7f-1f709fd93beb
+		summarizeBy: none
+		sourceColumn: filters
+
+		annotation SummarizationSetBy = User
+
+	column calculation
+		dataType: string
+		lineageTag: 47e014f8-1b2e-5b46-9f6a-2ffc11c934a3
+		summarizeBy: none
+		sourceColumn: calculation
+
+		annotation SummarizationSetBy = User
+
+	column caveat
+		dataType: string
+		lineageTag: aacd3234-0df6-5678-bbfa-ea3ca37502f1
+		summarizeBy: none
+		sourceColumn: caveat
+
+		annotation SummarizationSetBy = User
+
+	column follow_up
+		dataType: string
+		lineageTag: 1f5771d3-d4bf-5da6-9d2a-1b15842d4c9d
+		summarizeBy: none
+		sourceColumn: follow_up
+
+		annotation SummarizationSetBy = User
+
+	partition Findings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "findings.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"id", "title", "text", "source", "filters", "calculation", "caveat", "follow_up"}),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"id", type text}, {"title", type text}, {"text", type text}, {"source", type text}, {"filters", type text}, {"calculation", type text}, {"caveat", type text}, {"follow_up", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

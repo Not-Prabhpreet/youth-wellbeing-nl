@@ -1,0 +1,134 @@
+table IYS
+	lineageTag: 5884334c-d662-56cb-bf7f-9350abbedf57
+
+	column geo
+		dataType: string
+		lineageTag: 824164ef-aaaa-5c2a-bf90-84fb049642f8
+		summarizeBy: none
+		sourceColumn: geo
+
+		annotation SummarizationSetBy = User
+
+	column fiscal_year
+		dataType: string
+		lineageTag: e92481ff-4c0a-5910-a6f3-795cf563880d
+		summarizeBy: none
+		sourceColumn: fiscal_year
+		sortByColumn: fiscal_year_start
+
+		annotation SummarizationSetBy = User
+
+	column breakdown
+		dataType: string
+		lineageTag: e347a53f-75ed-5a11-bf3f-d8fd3fdb039a
+		summarizeBy: none
+		sourceColumn: breakdown
+
+		annotation SummarizationSetBy = User
+
+	column breakdown_value
+		dataType: string
+		lineageTag: 70857816-4ce4-5237-8b89-090c178942fc
+		summarizeBy: none
+		sourceColumn: breakdown_value
+
+		annotation SummarizationSetBy = User
+
+	column rate_per_100k
+		dataType: double
+		formatString: #,0
+		lineageTag: 4a5a83ac-6912-5bb9-babf-54ca49d0f877
+		summarizeBy: none
+		sourceColumn: rate_per_100k
+
+		annotation SummarizationSetBy = User
+
+	column coverage
+		dataType: string
+		lineageTag: 46ee71a4-430a-5949-8fc2-ee82f096d44f
+		summarizeBy: none
+		sourceColumn: coverage
+
+		annotation SummarizationSetBy = User
+
+	column youth_served
+		dataType: double
+		formatString: #,0
+		lineageTag: aaacf570-83da-5c43-b758-7d4a06d83c44
+		summarizeBy: none
+		sourceColumn: youth_served
+
+		annotation SummarizationSetBy = User
+
+	column youth_population
+		dataType: double
+		formatString: #,0
+		lineageTag: 0cf0b890-ceb3-5e74-a76f-86070fb06ccb
+		summarizeBy: none
+		sourceColumn: youth_population
+
+		annotation SummarizationSetBy = User
+
+	column visits
+		dataType: double
+		formatString: #,0
+		lineageTag: 78229e3d-50d3-5711-a18d-13a7804ca9d8
+		summarizeBy: none
+		sourceColumn: visits
+
+		annotation SummarizationSetBy = User
+
+	column sites
+		dataType: double
+		formatString: #,0
+		lineageTag: 7ba7cc61-feb3-5de0-bfc8-345523208e27
+		summarizeBy: none
+		sourceColumn: sites
+
+		annotation SummarizationSetBy = User
+
+	column numerator_status
+		dataType: string
+		lineageTag: f20d0c6a-c99b-5fb5-8628-2af76855193b
+		summarizeBy: none
+		sourceColumn: numerator_status
+
+		annotation SummarizationSetBy = User
+
+	column fiscal_year_start
+		dataType: int64
+		lineageTag: f2dd99ee-b68b-5f3d-9e7d-4a416a1b3208
+		summarizeBy: none
+		sourceColumn: fiscal_year_start
+
+		annotation SummarizationSetBy = User
+
+	column value_status
+		dataType: string
+		lineageTag: b9f53f7f-2332-5ac3-b378-e4bfaea10e5f
+		summarizeBy: none
+		sourceColumn: value_status
+
+		annotation SummarizationSetBy = User
+
+	column source_id
+		dataType: string
+		lineageTag: 2da7e9a2-2ae2-5109-9eaf-77a2dff07357
+		summarizeBy: none
+		sourceColumn: source_id
+
+		annotation SummarizationSetBy = User
+
+	partition IYS = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_iys.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"geo", "fiscal_year", "breakdown", "breakdown_value", "rate_per_100k", "coverage", "youth_served", "youth_population", "visits", "sites", "numerator_status", "fiscal_year_start", "value_status", "source_id"}),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"geo", type text}, {"fiscal_year", type text}, {"breakdown", type text}, {"breakdown_value", type text}, {"rate_per_100k", type number}, {"coverage", type text}, {"youth_served", type number}, {"youth_population", type number}, {"visits", type number}, {"sites", type number}, {"numerator_status", type text}, {"fiscal_year_start", Int64.Type}, {"value_status", type text}, {"source_id", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

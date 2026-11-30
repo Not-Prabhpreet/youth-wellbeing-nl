@@ -1,0 +1,315 @@
+table Metrics
+	lineageTag: a3751ef9-37d2-50e4-a9df-da1f5b5a7f3c
+
+	measure 'NEET %' = IF(COUNTROWS(NEET) = 1, MAX(NEET[value_pct]))
+		formatString: 0
+		lineageTag: 2a3b9af9-80f3-5c25-978e-f6dddd75d36c
+
+	measure 'NEET Std Error' = IF(COUNTROWS(NEET) = 1, MAX(NEET[standard_error]))
+		formatString: 0.0
+		lineageTag: 4876b6da-c198-5719-80e8-874ace03dc10
+
+	measure 'NEET 95% Margin' = 1.96 * [NEET Std Error]
+		formatString: 0.0
+		lineageTag: 58e09c78-bc13-58b1-9ab9-3637481dfe54
+
+	measure 'NEET 2019 %' = CALCULATE([NEET %], NEET[year] = 2019)
+		formatString: 0
+		lineageTag: 2f6f66df-8d6b-591e-ae36-a58953baa7bf
+
+	measure 'NEET Change since 2019 (pts)' =
+			VAR a = [NEET Latest]
+			VAR b = [NEET 2019 %]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0;-0;0
+		lineageTag: 70fb6802-1525-58a8-98f0-8d7e8d3e5600
+
+	measure 'NEET Gap Significant' =
+			VAR a = [NEET %]
+			VAR b = [NEET Canada]
+			VAR sa = [NEET Std Error]
+			VAR sb = CALCULATE([NEET Std Error], REMOVEFILTERS(Geography), Geography[geo] = "Canada")
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b) && NOT ISBLANK(sa) && NOT ISBLANK(sb),
+			    IF(ABS(a - b) > 1.96 * SQRT(sa ^ 2 + sb ^ 2), "Yes (95%)", "No"))
+		lineageTag: 2d124609-5fbd-55e6-8e26-bde19a6ece5d
+
+	measure 'Labour Rate' = IF(COUNTROWS(Labour) = 1, MAX(Labour[value]))
+		formatString: 0.0
+		lineageTag: 187fb349-e9fa-5537-990e-4a82a8208b5b
+
+	measure 'Labour Rate 2019' = CALCULATE([Labour Rate], Labour[year] = 2019)
+		formatString: 0.0
+		lineageTag: f99345f4-7b29-508f-a111-2cf0afcab372
+
+	measure 'Low Income %' = IF(COUNTROWS('Low Income') = 1, MAX('Low Income'[value_pct]))
+		formatString: 0.0
+		lineageTag: 767bba2f-3995-5449-9a5d-3322e962ee05
+
+	measure 'Low Income Quality Flag' = IF(COUNTROWS('Low Income') = 1, MAX('Low Income'[quality_flag]))
+		lineageTag: 1314dd85-c69d-5bb8-8a93-f03f6e7e4530
+
+	measure 'IYS Rate per 100k' = IF(COUNTROWS(IYS) = 1, MAX(IYS[rate_per_100k]))
+		formatString: #,0
+		lineageTag: f36d024b-cc17-593c-a0da-24c9b332b50b
+
+	measure 'IYS Youth Served' = IF(COUNTROWS(IYS) = 1, MAX(IYS[youth_served]))
+		formatString: #,0
+		lineageTag: 5b94458e-6b34-51cc-a3a9-f9a727fea32d
+
+	measure 'IYS Visits' = IF(COUNTROWS(IYS) = 1, MAX(IYS[visits]))
+		formatString: #,0
+		lineageTag: df976da7-51d5-5b6a-84c2-b9f49c468a6f
+
+	measure 'IYS Coverage' = IF(COUNTROWS(IYS) = 1, MAX(IYS[coverage]))
+		lineageTag: caf4fa09-82e3-5645-a0a6-fabd2e2f6e64
+
+	measure 'IYS Sites' = IF(COUNTROWS(IYS) = 1, MAX(IYS[sites]))
+		formatString: #,0
+		lineageTag: e82ce8bb-cc54-5a56-9403-b8af2ddb93c6
+
+	measure 'Context Value' = IF(COUNTROWS('Housing Context') = 1, MAX('Housing Context'[value]))
+		formatString: #,0.0
+		lineageTag: 3178447e-a929-5baf-9dce-ca8475281365
+
+	measure 'NEET Latest Period' = CALCULATE(MAX(NEET[year]), NOT ISBLANK(NEET[value_pct]))
+		formatString: 0
+		lineageTag: 691166d6-5f99-5677-8bc3-c41d9ef531f9
+
+	measure 'NEET Latest' =
+			VAR y = [NEET Latest Period]
+			RETURN CALCULATE([NEET %], NEET[year] = y)
+		formatString: 0
+		lineageTag: 49589dfb-86f1-519c-b345-869d656c9dbf
+
+	measure 'NEET Canada' = CALCULATE([NEET %], REMOVEFILTERS(Geography), Geography[geo] = "Canada")
+		formatString: 0
+		lineageTag: 22da26d9-28fd-5f69-9586-5950b81d8b06
+
+	measure 'NEET Latest Canada' =
+			VAR y = [NEET Latest Period]
+			RETURN CALCULATE([NEET %], REMOVEFILTERS(Geography), Geography[geo] = "Canada", NEET[year] = y)
+		formatString: 0
+		lineageTag: 6ccaf3aa-57e8-5367-9ed1-aa3072911808
+
+	measure 'NEET Gap vs Canada (pts)' =
+			VAR a = [NEET %]
+			VAR b = [NEET Canada]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0;-0;0
+		lineageTag: dacc0f23-042c-5bc0-b651-a738168b45e6
+
+	measure 'NEET Latest Gap (pts)' =
+			VAR a = [NEET Latest]
+			VAR b = [NEET Latest Canada]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0;-0;0
+		lineageTag: 1355308c-dd2f-5fb9-b537-87e5500488d3
+
+	measure 'NEET Prior Period' =
+			VAR y = SELECTEDVALUE(NEET[year])
+			RETURN IF(NOT ISBLANK(y), CALCULATE([NEET %], NEET[year] = y - 1))
+		formatString: 0
+		lineageTag: 2b930960-d321-50b6-afab-7ffdf52413ce
+
+	measure 'NEET Change vs Prior (pts)' =
+			VAR a = [NEET %]
+			VAR b = [NEET Prior Period]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0;-0;0
+		lineageTag: 3704b8a4-818d-5d0d-9981-e4068df1270a
+
+	measure 'NEET Card Note' =
+			VAR y = [NEET Latest Period]
+			VAR ca = [NEET Latest Canada]
+			VAR g = [NEET Latest Gap (pts)]
+			RETURN IF(NOT ISBLANK(ca), "Canada " & FORMAT(ca, "0") & " | gap " & FORMAT(g, "+0;-0;0") & " pts | " & "Jan-Mar " & y)
+		lineageTag: 257c596e-f1f3-5800-b47f-81b17473f997
+
+	measure 'Labour Latest Period' = CALCULATE(MAX(Labour[year]), NOT ISBLANK(Labour[value]))
+		formatString: 0
+		lineageTag: 3be4d0be-5fe5-5961-bba6-bd3dbc6a34fe
+
+	measure 'Labour Latest' =
+			VAR y = [Labour Latest Period]
+			RETURN CALCULATE([Labour Rate], Labour[year] = y)
+		formatString: 0.0
+		lineageTag: 87c0c0c7-7e1a-5b98-85af-242740c9a331
+
+	measure 'Labour Canada' = CALCULATE([Labour Rate], REMOVEFILTERS(Geography), Geography[geo] = "Canada")
+		formatString: 0.0
+		lineageTag: 0d3290be-dd27-515c-919f-c5c84422dcba
+
+	measure 'Labour Latest Canada' =
+			VAR y = [Labour Latest Period]
+			RETURN CALCULATE([Labour Rate], REMOVEFILTERS(Geography), Geography[geo] = "Canada", Labour[year] = y)
+		formatString: 0.0
+		lineageTag: d8890251-30d4-589c-abfc-5e365a57170a
+
+	measure 'Labour Gap vs Canada (pts)' =
+			VAR a = [Labour Rate]
+			VAR b = [Labour Canada]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 7147031a-f4c4-5942-8a29-7ca512130b03
+
+	measure 'Labour Latest Gap (pts)' =
+			VAR a = [Labour Latest]
+			VAR b = [Labour Latest Canada]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 6760be65-1e73-5ea5-84df-41b0f78b55b6
+
+	measure 'Labour Prior Period' =
+			VAR y = SELECTEDVALUE(Labour[year])
+			RETURN IF(NOT ISBLANK(y), CALCULATE([Labour Rate], Labour[year] = y - 1))
+		formatString: 0.0
+		lineageTag: 80bac4ec-506a-50c4-9158-532b8363d4c5
+
+	measure 'Labour Change vs Prior (pts)' =
+			VAR a = [Labour Rate]
+			VAR b = [Labour Prior Period]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: ee5f72a4-c58d-554d-b2cb-8fcf6bdc1629
+
+	measure 'Labour Card Note' =
+			VAR y = [Labour Latest Period]
+			VAR ca = [Labour Latest Canada]
+			VAR g = [Labour Latest Gap (pts)]
+			RETURN IF(NOT ISBLANK(ca), "Canada " & FORMAT(ca, "0.0") & " | gap " & FORMAT(g, "+0.0;-0.0;0.0") & " pts | " & FORMAT(y, "0") & " annual average")
+		lineageTag: 7b678471-9e1c-5dd6-a012-59e84739a5d4
+
+	measure 'Low Income Latest Period' = CALCULATE(MAX('Low Income'[year]), NOT ISBLANK('Low Income'[value_pct]))
+		formatString: 0
+		lineageTag: 34c326c5-82c5-519a-a8c9-98f3c77fc794
+
+	measure 'Low Income Latest' =
+			VAR y = [Low Income Latest Period]
+			RETURN CALCULATE([Low Income %], 'Low Income'[year] = y)
+		formatString: 0.0
+		lineageTag: da5d00dd-9a8f-50ec-ba07-745ccfaad6dd
+
+	measure 'Low Income Canada' = CALCULATE([Low Income %], REMOVEFILTERS(Geography), Geography[geo] = "Canada")
+		formatString: 0.0
+		lineageTag: 02e8de07-4b8e-5fc2-8cde-dcbdedcaff72
+
+	measure 'Low Income Latest Canada' =
+			VAR y = [Low Income Latest Period]
+			RETURN CALCULATE([Low Income %], REMOVEFILTERS(Geography), Geography[geo] = "Canada", 'Low Income'[year] = y)
+		formatString: 0.0
+		lineageTag: a1a4ad13-0d27-59a3-b31c-3e95873d5fb2
+
+	measure 'Low Income Gap vs Canada (pts)' =
+			VAR a = [Low Income %]
+			VAR b = [Low Income Canada]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 8cb3b2e5-97a9-5a08-8a0d-8a7e676b72f1
+
+	measure 'Low Income Latest Gap (pts)' =
+			VAR a = [Low Income Latest]
+			VAR b = [Low Income Latest Canada]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 4a537a47-e3dc-5ac4-b4b3-ec6b752d588e
+
+	measure 'Low Income Prior Period' =
+			VAR y = SELECTEDVALUE('Low Income'[year])
+			RETURN IF(NOT ISBLANK(y), CALCULATE([Low Income %], 'Low Income'[year] = y - 1))
+		formatString: 0.0
+		lineageTag: 2a660309-87f8-57b5-88b3-ffd020a5aede
+
+	measure 'Low Income Change vs Prior (pts)' =
+			VAR a = [Low Income %]
+			VAR b = [Low Income Prior Period]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: a99e3f85-f8ef-5319-8770-6fa780b76f6c
+
+	measure 'Low Income Card Note' =
+			VAR y = [Low Income Latest Period]
+			VAR ca = [Low Income Latest Canada]
+			VAR g = [Low Income Latest Gap (pts)]
+			RETURN IF(NOT ISBLANK(ca), "Canada " & FORMAT(ca, "0.0") & " | gap " & FORMAT(g, "+0.0;-0.0;0.0") & " pts | " & FORMAT(y, "0"))
+		lineageTag: 833366b9-29a6-56db-bcf4-1e3c9311a587
+
+	measure 'IYS Latest Period' = CALCULATE(MAX(IYS[fiscal_year_start]), NOT ISBLANK(IYS[rate_per_100k]))
+		formatString: 0
+		lineageTag: 75842d0c-cbcf-5a83-aa55-c68da2642bc7
+
+	measure 'IYS Latest' =
+			VAR y = [IYS Latest Period]
+			RETURN CALCULATE([IYS Rate per 100k], IYS[fiscal_year_start] = y)
+		formatString: #,0
+		lineageTag: e89ad2d6-3302-5b37-b2df-96ba23872f14
+
+	measure 'IYS Canada' = CALCULATE([IYS Rate per 100k], REMOVEFILTERS(Geography), Geography[geo] = "Canada")
+		formatString: #,0
+		lineageTag: 761e5f40-5ed5-5f71-82e8-efc66945ca91
+
+	measure 'IYS Latest Canada' =
+			VAR y = [IYS Latest Period]
+			RETURN CALCULATE([IYS Rate per 100k], REMOVEFILTERS(Geography), Geography[geo] = "Canada", IYS[fiscal_year_start] = y)
+		formatString: #,0
+		lineageTag: 3b60a33d-4abf-5740-84a8-f6fbda3ccc12
+
+	measure 'IYS Gap vs Canada (pts)' =
+			VAR a = [IYS Rate per 100k]
+			VAR b = [IYS Canada]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +#,0;-#,0;0
+		lineageTag: 7efb7e69-1ec9-5388-b1de-ce0d324f4fb7
+
+	measure 'IYS Latest Gap (pts)' =
+			VAR a = [IYS Latest]
+			VAR b = [IYS Latest Canada]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +#,0;-#,0;0
+		lineageTag: a62ca79c-2e7f-505f-8603-be1714ced778
+
+	measure 'IYS Prior Period' =
+			VAR y = SELECTEDVALUE(IYS[fiscal_year_start])
+			RETURN IF(NOT ISBLANK(y), CALCULATE([IYS Rate per 100k], IYS[fiscal_year_start] = y - 1))
+		formatString: #,0
+		lineageTag: 74fd4161-5c02-5033-97b5-795344be9651
+
+	measure 'IYS Change vs Prior (pts)' =
+			VAR a = [IYS Rate per 100k]
+			VAR b = [IYS Prior Period]
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)
+		formatString: +#,0;-#,0;0
+		lineageTag: 8e2aab9d-a3d6-53b2-9b01-c8c79e2dfe7e
+
+	measure 'IYS Card Note' =
+			VAR y = [IYS Latest Period]
+			VAR ca = [IYS Latest Canada]
+			VAR g = [IYS Latest Gap (pts)]
+			RETURN IF(NOT ISBLANK(ca), "Canada " & FORMAT(ca, "#,0") & " | gap " & FORMAT(g, "+#,0;-#,0;0") & " pts | " & "fiscal " & FORMAT(y, "0") & "-" & FORMAT(y + 1, "0"))
+		lineageTag: ec3a684f-4725-5e86-8949-148f012abb13
+
+	measure 'IYS Latest Youth Served' =
+			VAR y = [IYS Latest Period]
+			RETURN CALCULATE([IYS Youth Served], IYS[fiscal_year_start] = y)
+		formatString: #,0
+		lineageTag: d3d8827b-6ae5-5b4a-a3fa-46780328f700
+
+	measure 'Low Income Latest Flag' =
+			VAR y = [Low Income Latest Period]
+			RETURN CALCULATE([Low Income Quality Flag], 'Low Income'[year] = y)
+		lineageTag: 0cea1745-fd36-5c7d-bc5d-e242ff8ea13b
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 49aa7b90-3852-5112-ae1e-df7bc671f4e8
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics = m
+		mode: import
+		source =
+				#table(type table [Placeholder = text], {})
+
+	annotation PBI_ResultType = Table

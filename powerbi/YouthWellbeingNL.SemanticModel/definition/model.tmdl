@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "Geography", "NEET", "Labour", "Low Income", "IYS", "Housing Context", "Findings", "Sources", "Metrics"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Geography
+ref table NEET
+ref table Labour
+ref table 'Low Income'
+ref table IYS
+ref table 'Housing Context'
+ref table Findings
+ref table Sources
+ref table Metrics

@@ -1,0 +1,89 @@
+table 'Housing Context'
+	lineageTag: eacb40bd-fd21-5d35-bc30-e100651aa6e3
+
+	column measure_id
+		dataType: string
+		lineageTag: b56b743e-b300-568c-9689-7a0fcc314e08
+		summarizeBy: none
+		sourceColumn: measure_id
+
+		annotation SummarizationSetBy = User
+
+	column source_id
+		dataType: string
+		lineageTag: b4687f41-e4fb-51db-8dc2-9144280c3f33
+		summarizeBy: none
+		sourceColumn: source_id
+
+		annotation SummarizationSetBy = User
+
+	column measure
+		dataType: string
+		lineageTag: 3e210b8a-bba5-5582-b7fa-8379e2c7f663
+		summarizeBy: none
+		sourceColumn: measure
+
+		annotation SummarizationSetBy = User
+
+	column geography
+		dataType: string
+		lineageTag: 752744c0-c0df-56fe-8f6e-3beea011baf0
+		summarizeBy: none
+		sourceColumn: geography
+
+		annotation SummarizationSetBy = User
+
+	column period
+		dataType: string
+		lineageTag: c909f45a-1cfc-59c7-b64d-cd1780cde0c0
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = User
+
+	column age_group
+		dataType: string
+		lineageTag: 701288da-2ce4-5bd5-9759-fdbe56ab30db
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = User
+
+	column value
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d88825f1-c7da-5bb4-9230-328a8e2d434e
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = User
+
+	column unit
+		dataType: string
+		lineageTag: a5e13845-4bf3-5582-a42b-45bb02f9da29
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = User
+
+	column location_in_source
+		dataType: string
+		lineageTag: 647ebd5a-e094-5848-96dc-dbece50f49d0
+		summarizeBy: none
+		sourceColumn: location_in_source
+
+		annotation SummarizationSetBy = User
+
+	partition 'Housing Context' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "context_housing.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"measure_id", "source_id", "measure", "geography", "period", "age_group", "value", "unit", "location_in_source"}),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"measure_id", type text}, {"source_id", type text}, {"measure", type text}, {"geography", type text}, {"period", type text}, {"age_group", type text}, {"value", type number}, {"unit", type text}, {"location_in_source", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

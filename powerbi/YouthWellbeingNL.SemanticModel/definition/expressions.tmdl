@@ -1,0 +1,4 @@
+expression DataFolder = "C:\Users\dev\youth-wellbeing-nl\data\processed\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 8181f2e7-50b1-5a14-bbea-a691ea6b41dc
+
+	annotation PBI_ResultType = Text
