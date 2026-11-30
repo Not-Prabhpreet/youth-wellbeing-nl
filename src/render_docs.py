@@ -96,8 +96,7 @@ def brief(M):
 
 def readme(M):
     dash = links().get("dashboard_url", "")
-    return "
-".join([
+    return "\n".join([
         "# Youth Well-being in Newfoundland and Labrador",
         "",
         "Power BI dashboard on youth work, school, income and support services in NL, compared with Canada. "
@@ -109,8 +108,7 @@ def readme(M):
         "![Work & School](powerbi/screenshots/02_work_and_school.png)",
         "![Income & Housing](powerbi/screenshots/03_income_and_housing.png)",
         "![Support Services](powerbi/screenshots/04_support_services.png)",
-    ]) + "
-"
+    ]) + "\n"
 
 
 def md_to_html(md, title):
