@@ -39,13 +39,13 @@ Five pages: Overview, Employment & Education, Housing & Economic Vulnerability, 
 
 ![Overview](powerbi/screenshots/01_overview.png)
 
-![Employment Education](powerbi/screenshots/02_employment_education.png)
+![Work & School](powerbi/screenshots/02_work_and_school.png)
 
-![Housing Economic Vulnerability](powerbi/screenshots/03_housing_economic_vulnerability.png)
+![Income & Housing](powerbi/screenshots/03_income_and_housing.png)
 
-![Access To Support Services](powerbi/screenshots/04_access_to_support_services.png)
+![Support Services](powerbi/screenshots/04_support_services.png)
 
-![Data Methods](powerbi/screenshots/05_data_methods.png)
+![Data & Methods](powerbi/screenshots/05_data_and_methods.png)
 
 ## Data
 
