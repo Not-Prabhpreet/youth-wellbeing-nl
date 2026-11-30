@@ -95,156 +95,32 @@ def brief(M):
 
 
 def readme(M):
-    lk = links()
-    n, lb, li, iy = M["neet"], M["labour"], M["low_income"], M["iys"]
-    dash = lk.get("dashboard_url")
+    dash = links().get("dashboard_url", "")
     L = [
         "# Youth Well-being in Newfoundland and Labrador",
         "",
-        "A look at public statistics on young people in Newfoundland and Labrador (NL): work, school, low income and use "
-        "of Integrated Youth Services, compared with Canada and the other Atlantic provinces. Built for a non-technical "
-        "nonprofit data and evaluation audience.",
+        "A Power BI dashboard on how young people in Newfoundland and Labrador are doing with work, school, "
+        "income and youth services, compared with Canada and the other Atlantic provinces. It uses public data "
+        "from Statistics Canada and CIHI, cleaned and checked with Python.",
         "",
-    ]
-    if dash:
-        L += [f"**Live Power BI dashboard:** [open it in your browser]({dash}) (no sign-in needed).", ""]
-    L += [
-        "Research brief: [docs/research_brief.pdf](docs/research_brief.pdf) ([markdown](docs/research_brief.md)). "
-        "Dashboard as a PDF: [powerbi/YouthWellbeingNL.pdf](powerbi/YouthWellbeingNL.pdf). "
-        "Indicator dictionary: [docs/indicator_dictionary.xlsx](docs/indicator_dictionary.xlsx).",
+        f"**[View the live dashboard]({dash})**",
         "",
-        "This is an independent portfolio project. It uses public aggregate data only and is not affiliated with Choices "
-        "for Youth or Becket. Nothing here measures any program's impact.",
+        "![Overview](powerbi/screenshots/01_overview.png)",
         "",
-        "## Headline numbers",
+        "![Work & School](powerbi/screenshots/02_work_and_school.png)",
         "",
-        "| Indicator | NL | Canada | Period |",
-        "|---|---|---|---|",
-        f"| NEET rate, 15 to 29 | {n['nl']:.0f}% | {n['ca']:.0f}% | {n['period_label']} |",
-        f"| Unemployment rate, 15 to 24 | {lb['ur_nl']}% | {lb['ur_ca']}% | {lb['latest_year']} annual average |",
-        f"| Children under 18 below the poverty line (MBM 2023 base) | {li['children']['nl']}% | {li['children']['ca']}% | "
-        f"{li['children']['latest_year']} |",
-        f"| Youth 12 to 25 using Integrated Youth Services, per 100,000 | {iy['nl_rate']:,.0f} | {iy['ca_rate']:,.0f} | "
-        f"fiscal {iy['latest_fy']} |",
+        "![Income & Housing](powerbi/screenshots/03_income_and_housing.png)",
         "",
-        "Each indicator keeps its own latest period; nothing is forced onto a common year.",
+        "![Support Services](powerbi/screenshots/04_support_services.png)",
         "",
-        "## Findings",
-        "",
-    ]
-    for f in M["findings"]:
-        L += [f"{f['id'][1:]}. **{f['title']}.** {f['text']} *Caveat:* {f['caveat']}", ""]
-    L += [
-        "![NEET trend](docs/figures/neet_trend.png)",
-        "",
-        "## Dashboard",
-        "",
-        "Five pages: Overview, Employment & Education, Housing & Economic Vulnerability, Access to Support Services, "
-        "Data & Methods. Slicers (age group, gender, population group) only filter the visuals they are compatible with.",
-        "",
-    ]
-    shots = sorted((POWERBI_DIR / "screenshots").glob("*.png"))
-    for s in shots:
-        L += [f"![{s.stem[3:].replace('_', ' ').title()}](powerbi/screenshots/{s.name})", ""]
-    L += [
-        "## Data",
-        "",
-        "| ID | Source | Used for |",
-        "|---|---|---|",
-        "| A | StatCan 37-10-0196-01 (Labour Force Survey) | NEET rates with standard errors |",
-        "| B | StatCan 14-10-0327-01 (Labour Force Survey) | Youth unemployment, employment and participation rates |",
-        "| C | StatCan 11-10-0135-01 (Canadian Income Survey) | Poverty (MBM 2023 base); 2018 base and LIM-AT kept separate |",
-        "| G | CIHI indicator 885 | Integrated Youth Services access |",
-        "| E, F | Housing, Infrastructure and Communities Canada | National shelter and Point-in-Time context (no NL figure) |",
-        "| D | StatCan 98-10-0113-01 (Census) | Reviewed, not used (see decision log) |",
-        "",
-        "Full manifest with URLs, retrieval dates, licences and SHA-256 checksums: "
-        "[data/metadata/source_manifest.csv](data/metadata/source_manifest.csv). Raw downloads are not committed; "
-        "`src/acquire.py` fetches them. Statistics Canada data are used under the Statistics Canada Open Licence; CIHI "
-        "figures are reproduced as published with attribution.",
-        "",
-        "## Running it",
+        "## Run it",
         "",
         "```powershell",
-        "pip install -r requirements.txt jsonschema pythonnet",
+        "pip install -r requirements.txt",
         "python run_all.py",
         "```",
         "",
-        "`run_all.py` downloads anything missing, cleans the tables, runs the validation checks (including a "
-        "reconciliation against StatCan's Web Data Service), recomputes the findings, rebuilds the Excel dictionary, "
-        "this README and the brief, and regenerates the Power BI project. To refresh with newer releases, run "
-        "`python src/acquire.py --refresh` first.",
-        "",
-        "To work on the dashboard, open `powerbi/YouthWellbeingNL.pbip` in Power BI Desktop and refresh. The model reads "
-        "the CSVs in `data/processed/` through one parameter, `DataFolder`, which `run_all.py` points at your clone. With "
-        "Desktop open, `python src/check_powerbi.py` refreshes the model, runs every visual's query and compares the DAX "
-        "measures with the pandas results.",
-        "",
-        "Tests: `python -m pytest`.",
-        "",
-        "## Data model",
-        "",
-        "One fact table per source (NEET, Labour, Low Income, IYS), each joined many-to-one to a shared Geography "
-        "dimension. Housing Context, Findings and Sources stand alone. There is no shared period or age dimension: "
-        "calendar years, January-March averages and fiscal years stay separate, and each source keeps its own age and "
-        "gender labels.",
-        "",
-        "## DAX measures",
-        "",
-        "Every rate measure returns BLANK unless exactly one published row is in context, so a rate is never summed or "
-        "averaged by accident. Each source has the same family of measures:",
-        "",
-        "| Measure | What it does |",
-        "|---|---|",
-        "| `NEET %`, `Labour Rate`, `Low Income %`, `IYS Rate per 100k` | Selected value: `IF(COUNTROWS(fact) = 1, MAX(value))` |",
-        "| `... Latest`, `... Latest Period` | Value at the latest period with a published value |",
-        "| `... Canada`, `... Latest Canada` | Same selection with Geography set to Canada |",
-        "| `... Gap vs Canada (pts)`, `... Latest Gap (pts)` | Selected minus Canada, BLANK if either side is missing |",
-        "| `... Prior Period`, `... Change vs Prior (pts)` | Previous period and change in percentage points |",
-        "| `NEET 2019 %`, `NEET Change since 2019 (pts)` | Pre-pandemic baseline and change |",
-        "| `NEET 95% Margin`, `NEET Gap Significant` | Uses StatCan standard errors; no significance claimed elsewhere |",
-        "| `Low Income Quality Flag`, `IYS Coverage` | Carry the publisher's quality notes into visuals |",
-        "",
-        "The full definitions are in `powerbi/YouthWellbeingNL.SemanticModel/definition/tables/Metrics.tmdl`.",
-        "",
-        "## Publication",
-        "",
-        "The report is published from Power BI Desktop to the Power BI service and shared with Publish to web, so anyone "
-        "can view it without signing in. It is a snapshot of the processed data at publish time; the service does not "
-        "refresh it (the source is local CSV). To update: run the pipeline, open the .pbip, refresh, save as .pbix and "
-        "publish again (the public link stays the same).",
-        "",
-        "## Decision log",
-        "",
-        "- **Started from the three core StatCan tables** and added CIHI and housing only after checking they were usable.",
-        "- **MBM 2023 base as the poverty line**, available 2020 onward; the 2018 base and LIM-AT are kept as separate "
-        "series rather than spliced.",
-        "- **No youth poverty rate.** The table has no youth band, so under 18, 18 to 64 and people under 65 outside an "
-        "economic family are shown as context instead of building one.",
-        "- **Census snapshot (98-10-0113-01) not used:** a 1.9 GB file for a 2020 income year distorted by pandemic "
-        "benefits, which would not compare with the annual series.",
-        "- **Housing is national context only.** Neither federal source publishes an NL youth figure; none is inferred.",
-        "- **NEET differences tested with published standard errors; labour force differences described only.**",
-        "- **Slicers scoped to compatible visuals** (NEET slicers drive NEET visuals, labour slicers drive labour visuals) "
-        "rather than one global age or year filter.",
-        "- **No composite well-being score, models or synthetic data**, per the brief.",
-        "",
-        "## Known limitations",
-        "",
-        "- NEET rates are whole-percent January-March estimates; small provinces have wide sampling error.",
-        "- The annual labour force table has no standard errors.",
-        "- CIHI reporting practices changed in 2024-2026, and NL coverage was partial before 2024-2025.",
-        "- The public report does not refresh on its own; it is re-published after each pipeline run.",
-        "",
-        "## Repository layout",
-        "",
-        "```",
-        "data/raw/          downloads (not committed)      data/processed/  tidy facts, metrics.json",
-        "data/metadata/     source manifest, validation results, transcribed housing context",
-        "src/               pipeline steps                  tests/           pytest checks",
-        "powerbi/           PBIP project, .pbix, PDF, screenshots",
-        "docs/              research brief, indicator dictionary, figures",
-        "```",
+        "This downloads the data, rebuilds everything and regenerates the Power BI project in `powerbi/`.",
     ]
     return "\n".join(L) + "\n"
 
