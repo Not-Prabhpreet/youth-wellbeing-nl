@@ -2,7 +2,7 @@
 
 A look at public statistics on young people in Newfoundland and Labrador (NL): work, school, low income and use of Integrated Youth Services, compared with Canada and the other Atlantic provinces. Built for a non-technical nonprofit data and evaluation audience.
 
-**Live Power BI dashboard:** [open it in your browser](https://app.powerbi.com/view?r=eyJrIjoiZTMyYjUwNTAtNmM4Ni00OTdjLWIwYmQtNDFjN2UxNTk5YjYwIiwidCI6IjE0NmY1MTZlLTg0YTctNGJjOC05ZjVhLTA0Y2I5ZDk4MDkxZCJ9) (no sign-in needed).
+**Live Power BI dashboard:** [open it in your browser](https://app.powerbi.com/view?r=eyJrIjoiZjM1MDhiMDMtOWQwOS00NjJiLWEyZWYtMzU5Yzc5M2UyNzU5IiwidCI6IjE0NmY1MTZlLTg0YTctNGJjOC05ZjVhLTA0Y2I5ZDk4MDkxZCJ9) (no sign-in needed).
 
 Research brief: [docs/research_brief.pdf](docs/research_brief.pdf) ([markdown](docs/research_brief.md)). Dashboard as a PDF: [powerbi/YouthWellbeingNL.pdf](powerbi/YouthWellbeingNL.pdf). Indicator dictionary: [docs/indicator_dictionary.xlsx](docs/indicator_dictionary.xlsx).
 
