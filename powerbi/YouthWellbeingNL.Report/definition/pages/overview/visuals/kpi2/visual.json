@@ -3,9 +3,9 @@
   "name": "kpi2",
   "position": {
     "x": 646,
-    "y": 76,
+    "y": 90,
     "z": 6000,
-    "height": 78,
+    "height": 116,
     "width": 299,
     "tabOrder": 6000
   },
@@ -28,7 +28,7 @@
               },
               "queryRef": "Metrics.Low Income Latest",
               "nativeQueryRef": "Low Income Latest",
-              "displayName": "Children under 18 below poverty line (%)"
+              "displayName": "Children in poverty"
             }
           ]
         }
@@ -42,7 +42,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26.0D"
+                  "Value": "40D"
                 }
               }
             },
@@ -51,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0b0b0b'"
+                      "Value": "'#1F3A5F'"
                     }
                   }
                 }
@@ -60,7 +60,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1.0D"
+                  "Value": "1D"
                 }
               }
             }
@@ -80,7 +80,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "14D"
                 }
               }
             },
@@ -89,7 +89,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#52514e'"
+                      "Value": "'#201F1E'"
                     }
                   }
                 }
@@ -100,13 +100,26 @@
       ]
     },
     "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Children under 18 below poverty line (%), Newfoundland and Labrador'"
+                  "Value": "'Children in poverty in Newfoundland and Labrador'"
                 }
               }
             }
@@ -179,7 +192,7 @@
                 "Entity": "Low Income"
               }
             },
-            "Property": "person_group"
+            "Property": "group_label"
           }
         },
         "type": "Categorical",
@@ -204,7 +217,7 @@
                             "Source": "l"
                           }
                         },
-                        "Property": "person_group"
+                        "Property": "group_label"
                       }
                     }
                   ],
@@ -212,7 +225,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Persons under 18 years'"
+                          "Value": "'Children under 18'"
                         }
                       }
                     ]

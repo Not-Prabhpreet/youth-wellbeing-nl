@@ -43,16 +43,26 @@ table Geography
 
 		annotation SummarizationSetBy = User
 
+	column geo_short
+		dataType: string
+		lineageTag: 2f1ea752-4915-59dc-856b-7e9fb17f540d
+		summarizeBy: none
+		sourceColumn: geo_short
+		sortByColumn: geo_sort
+
+		annotation SummarizationSetBy = User
+
 	partition Geography = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "dim_geography.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Selected = Table.SelectColumns(Promoted, {"geo", "geo_code", "is_atlantic", "geo_group", "geo_sort"}),
+				    Selected = Table.SelectColumns(Promoted, {"geo", "geo_code", "geo_short", "is_atlantic", "geo_group", "geo_sort"}),
 				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
-				    Typed = Table.TransformColumnTypes(Blanks, {{"geo", type text}, {"geo_code", type text}, {"is_atlantic", Int64.Type}, {"geo_group", type text}, {"geo_sort", Int64.Type}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Blanks, {{"geo", type text}, {"geo_code", type text}, {"geo_short", type text}, {"is_atlantic", Int64.Type}, {"geo_group", type text}, {"geo_sort", Int64.Type}}, "en-US")
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

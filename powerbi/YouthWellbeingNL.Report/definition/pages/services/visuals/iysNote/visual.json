@@ -3,9 +3,9 @@
   "name": "iysNote",
   "position": {
     "x": 928,
-    "y": 388,
+    "y": 404,
     "z": 6000,
-    "height": 320,
+    "height": 308,
     "width": 328,
     "tabOrder": 6000
   },
@@ -19,47 +19,83 @@
               {
                 "textRuns": [
                   {
-                    "value": "Reading these numbers",
+                    "value": "Keep in mind",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "fontWeight": "bold",
+                      "color": "#201F1E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "4pt",
+                      "fontWeight": "normal",
+                      "color": "#201F1E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "This shows who used services, not who needed them.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "normal",
+                      "color": "#201F1E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "fontWeight": "normal",
+                      "color": "#201F1E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "NL's data was incomplete before 2024-25, and reporting has changed since.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "normal",
+                      "color": "#201F1E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "fontWeight": "normal",
+                      "color": "#201F1E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Source: CIHI, October 2026.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "fontWeight": "bold",
-                      "color": "#1F3A5F"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "NL coverage was partial in 2022-2023 and 2023-2024. CIHI notes reporting practices changed in some jurisdictions in 2024-2025 and 2025-2026, so year-to-year changes need caution.",
-                    "textStyle": {
-                      "fontSize": "9.5pt",
                       "fontWeight": "normal",
-                      "color": "#0b0b0b"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "The Canada rate covers only provinces with reporting IYS networks (BC, MB, NB, NL, NS, ON, QC, SK in 2025-2026). PEI had no operational IYS site in the data.",
-                    "textStyle": {
-                      "fontSize": "9.5pt",
-                      "fontWeight": "normal",
-                      "color": "#0b0b0b"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Source: CIHI, Youth age 12 to 25 who accessed IYS (indicator data file, Oct 2026).",
-                    "textStyle": {
-                      "fontSize": "8.5pt",
-                      "fontWeight": "normal",
-                      "color": "#52514e"
+                      "color": "#3B3A39"
                     }
                   }
                 ]
@@ -76,7 +112,18 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }
@@ -89,7 +136,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }

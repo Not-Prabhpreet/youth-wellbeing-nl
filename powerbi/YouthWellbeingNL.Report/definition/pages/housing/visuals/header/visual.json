@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "header",
   "position": {
-    "x": 24,
-    "y": 4,
+    "x": 0,
+    "y": 0,
     "z": 1000,
-    "height": 68,
-    "width": 1232,
+    "height": 80,
+    "width": 1280,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Housing & Economic Vulnerability",
+                    "value": "Income & Housing",
                     "textStyle": {
-                      "fontSize": "18pt",
+                      "fontSize": "22pt",
                       "fontWeight": "bold",
-                      "color": "#1F3A5F"
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -31,11 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Poverty = below Canada's Official Poverty Line (Market Basket Measure, 2023 base, 2020 onward). No youth age band is published. Housing figures are national context from other sources and are never combined with poverty rates.",
+                    "value": "Poverty uses Canada's official poverty line. Housing numbers are for all of Canada.",
                     "textStyle": {
-                      "fontSize": "9pt",
+                      "fontSize": "13pt",
                       "fontWeight": "normal",
-                      "color": "#52514e"
+                      "color": "#E4ECF5"
                     }
                   }
                 ]
@@ -52,7 +52,18 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F3A5F'"
+                    }
+                  }
                 }
               }
             }

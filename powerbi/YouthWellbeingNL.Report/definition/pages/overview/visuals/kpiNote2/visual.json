@@ -3,9 +3,9 @@
   "name": "kpiNote2",
   "position": {
     "x": 646,
-    "y": 152,
+    "y": 204,
     "z": 7000,
-    "height": 34,
+    "height": 36,
     "width": 299,
     "tabOrder": 7000
   },
@@ -42,7 +42,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "13D"
                 }
               }
             },
@@ -51,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#52514e'"
+                      "Value": "'#3B3A39'"
                     }
                   }
                 }
@@ -74,7 +74,41 @@
         }
       ]
     },
-    "visualContainerObjects": {}
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [
@@ -140,7 +174,7 @@
                 "Entity": "Low Income"
               }
             },
-            "Property": "person_group"
+            "Property": "group_label"
           }
         },
         "type": "Categorical",
@@ -165,7 +199,7 @@
                             "Source": "l"
                           }
                         },
-                        "Property": "person_group"
+                        "Property": "group_label"
                       }
                     }
                   ],
@@ -173,7 +207,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Persons under 18 years'"
+                          "Value": "'Children under 18'"
                         }
                       }
                     ]

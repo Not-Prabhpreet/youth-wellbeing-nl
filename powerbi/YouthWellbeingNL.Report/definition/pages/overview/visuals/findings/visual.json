@@ -3,9 +3,9 @@
   "name": "findings",
   "position": {
     "x": 24,
-    "y": 478,
+    "y": 512,
     "z": 12000,
-    "height": 230,
+    "height": 200,
     "width": 1232,
     "tabOrder": 12000
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Key findings (details, sources and caveats on the Data & Methods page)",
+                    "value": "What stands out",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "16pt",
                       "fontWeight": "bold",
-                      "color": "#1F3A5F"
+                      "color": "#201F1E"
                     }
                   }
                 ]
@@ -31,11 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "F1. NL's NEET rate is still above Canada's, but the gap is smaller than before the pandemic.",
+                    "value": " ",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "4pt",
                       "fontWeight": "normal",
-                      "color": "#0b0b0b"
+                      "color": "#201F1E"
                     }
                   }
                 ]
@@ -43,11 +43,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "F2. Young men in NL are more often NEET than young women, in every year since 2015.",
+                    "value": "More young people are out of work and school in NL than in Canada, but the gap has halved",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "13.5pt",
                       "fontWeight": "normal",
-                      "color": "#0b0b0b"
+                      "color": "#201F1E"
                     }
                   }
                 ]
@@ -55,11 +55,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "F3. NL youth unemployment is high, but the gap with Canada narrowed mainly because Canada's rate rose.",
+                    "value": "Young men are more likely than young women to be out of work and school",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "13.5pt",
                       "fontWeight": "normal",
-                      "color": "#0b0b0b"
+                      "color": "#201F1E"
                     }
                   }
                 ]
@@ -67,11 +67,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "F4. Poverty among NL children and among people living outside a family rose after 2021.",
+                    "value": "Youth unemployment in NL is high, but the gap with Canada closed mostly because Canada got worse",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "13.5pt",
                       "fontWeight": "normal",
-                      "color": "#0b0b0b"
+                      "color": "#201F1E"
                     }
                   }
                 ]
@@ -79,11 +79,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "F5. Integrated Youth Services reached about 0.8% of NL youth aged 12 to 25 in 2025-2026.",
+                    "value": "Child poverty in NL rose after the pandemic, and people living on their own are hit hardest",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "13.5pt",
                       "fontWeight": "normal",
-                      "color": "#0b0b0b"
+                      "color": "#201F1E"
                     }
                   }
                 ]
@@ -91,11 +91,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Population patterns only: these figures do not measure the impact of any program.",
+                    "value": "About 1 in 130 NL youth used Integrated Youth Services in 2025-2026",
                     "textStyle": {
-                      "fontSize": "9pt",
+                      "fontSize": "13.5pt",
                       "fontWeight": "normal",
-                      "color": "#52514e"
+                      "color": "#201F1E"
                     }
                   }
                 ]
@@ -112,7 +112,18 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }
@@ -125,7 +136,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }

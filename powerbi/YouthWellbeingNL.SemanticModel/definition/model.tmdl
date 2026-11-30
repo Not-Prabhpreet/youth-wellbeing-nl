@@ -10,6 +10,8 @@ annotation PBI_QueryOrder = ["DataFolder", "Geography", "NEET", "Labour", "Low I
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table Geography
 ref table NEET
 ref table Labour
@@ -19,3 +21,6 @@ ref table 'Housing Context'
 ref table Findings
 ref table Sources
 ref table Metrics
+
+ref cultureInfo en-US
+

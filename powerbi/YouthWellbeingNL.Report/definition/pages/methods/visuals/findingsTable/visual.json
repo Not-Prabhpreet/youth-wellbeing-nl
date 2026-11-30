@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "findingsTable",
   "position": {
     "x": 24,
-    "y": 76,
+    "y": 92,
     "z": 2000,
-    "height": 360,
+    "height": 420,
     "width": 1232,
     "tabOrder": 2000
   },
@@ -15,21 +15,6 @@
       "queryState": {
         "Values": {
           "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Findings"
-                    }
-                  },
-                  "Property": "id"
-                }
-              },
-              "queryRef": "Findings.id",
-              "nativeQueryRef": "id",
-              "displayName": "#"
-            },
             {
               "field": {
                 "Column": {
@@ -58,7 +43,7 @@
               },
               "queryRef": "Findings.text",
               "nativeQueryRef": "text",
-              "displayName": "Evidence"
+              "displayName": "What the data shows"
             },
             {
               "field": {
@@ -73,22 +58,7 @@
               },
               "queryRef": "Findings.caveat",
               "nativeQueryRef": "caveat",
-              "displayName": "Caveat"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Findings"
-                    }
-                  },
-                  "Property": "follow_up"
-                }
-              },
-              "queryRef": "Findings.follow_up",
-              "nativeQueryRef": "follow_up",
-              "displayName": "Follow-up question"
+              "displayName": "Keep in mind"
             }
           ]
         }
@@ -108,11 +78,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -127,27 +95,117 @@
           }
         }
       ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F3A5F'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F1E'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F7F6F4'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "columnWidth": [
         {
           "properties": {
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "34.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Findings.id"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "220.0D"
+                  "Value": "300D"
                 }
               }
             }
@@ -161,7 +219,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "430.0D"
+                  "Value": "520D"
                 }
               }
             }
@@ -175,53 +233,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "300.0D"
+                  "Value": "380D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "Findings.caveat"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "220.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Findings.follow_up"
-          }
-        }
-      ],
-      "values": [
-        {
-          "properties": {
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
           }
         }
       ]
@@ -240,14 +258,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Findings with evidence, caveats and follow-up research questions'"
+                  "Value": "'Findings in detail'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "15D"
                 }
               }
             },
@@ -256,7 +274,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0b0b0b'"
+                      "Value": "'#201F1E'"
                     }
                   }
                 }
@@ -278,13 +296,14 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Findings with evidence, caveats and follow-up research questions'"
+                  "Value": "'Findings in detail. '"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

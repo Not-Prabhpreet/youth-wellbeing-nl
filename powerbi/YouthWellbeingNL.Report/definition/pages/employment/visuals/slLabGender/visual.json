@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slLabGender",
   "position": {
-    "x": 854,
-    "y": 74,
+    "x": 886,
+    "y": 90,
     "z": 5000,
-    "height": 56,
-    "width": 160,
+    "height": 76,
+    "width": 170,
     "tabOrder": 5000
   },
   "visual": {
@@ -28,7 +28,8 @@
               },
               "queryRef": "Labour.gender",
               "nativeQueryRef": "gender",
-              "displayName": "Labour force gender"
+              "active": true,
+              "displayName": "Jobs gender"
             }
           ]
         }
@@ -81,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Labour force gender'"
+                  "Value": "'Jobs gender'"
                 }
               }
             },
@@ -90,9 +91,40 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#52514e'"
+                      "Value": "'#201F1E'"
                     }
                   }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F1E'"
+                    }
+                  }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
                 }
               }
             }
@@ -147,7 +179,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   }
 }

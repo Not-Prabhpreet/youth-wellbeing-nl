@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "iysTable",
   "position": {
     "x": 436,
-    "y": 388,
+    "y": 404,
     "z": 5000,
-    "height": 320,
+    "height": 308,
     "width": 480,
     "tabOrder": 5000
   },
@@ -28,22 +28,7 @@
               },
               "queryRef": "IYS.fiscal_year",
               "nativeQueryRef": "fiscal_year",
-              "displayName": "Fiscal year"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Metrics"
-                    }
-                  },
-                  "Property": "IYS Rate per 100k"
-                }
-              },
-              "queryRef": "Metrics.IYS Rate per 100k",
-              "nativeQueryRef": "IYS Rate per 100k",
-              "displayName": "Rate per 100,000"
+              "displayName": "Year"
             },
             {
               "field": {
@@ -58,7 +43,7 @@
               },
               "queryRef": "Metrics.IYS Youth Served",
               "nativeQueryRef": "IYS Youth Served",
-              "displayName": "Youth served"
+              "displayName": "Young people"
             },
             {
               "field": {
@@ -83,27 +68,12 @@
                       "Entity": "Metrics"
                     }
                   },
-                  "Property": "IYS Sites"
-                }
-              },
-              "queryRef": "Metrics.IYS Sites",
-              "nativeQueryRef": "IYS Sites",
-              "displayName": "Sites"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Metrics"
-                    }
-                  },
                   "Property": "IYS Coverage"
                 }
               },
               "queryRef": "Metrics.IYS Coverage",
               "nativeQueryRef": "IYS Coverage",
-              "displayName": "Data coverage"
+              "displayName": "Data"
             }
           ]
         }
@@ -123,11 +93,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -139,6 +107,168 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F3A5F'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F1E'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F7F6F4'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "IYS.fiscal_year"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Metrics.IYS Youth Served"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Metrics.IYS Visits"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Metrics.IYS Coverage"
           }
         }
       ]
@@ -157,14 +287,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'NL figures as published by CIHI'"
+                  "Value": "'NL, year by year'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "15D"
                 }
               }
             },
@@ -173,7 +303,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0b0b0b'"
+                      "Value": "'#201F1E'"
                     }
                   }
                 }
@@ -195,14 +325,15 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'NL figures as published by CIHI'"
+                  "Value": "'NL, year by year. '"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

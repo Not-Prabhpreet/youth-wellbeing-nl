@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slGroup",
   "position": {
     "x": 24,
-    "y": 74,
+    "y": 90,
     "z": 2000,
-    "height": 56,
-    "width": 300,
+    "height": 76,
+    "width": 460,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,12 +23,13 @@
                       "Entity": "Low Income"
                     }
                   },
-                  "Property": "person_group"
+                  "Property": "group_label"
                 }
               },
-              "queryRef": "Low Income.person_group",
-              "nativeQueryRef": "person_group",
-              "displayName": "Population group"
+              "queryRef": "Low Income.group_label",
+              "nativeQueryRef": "group_label",
+              "active": true,
+              "displayName": "Group"
             }
           ]
         }
@@ -81,7 +82,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Population group'"
+                  "Value": "'Group'"
                 }
               }
             },
@@ -90,9 +91,40 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#52514e'"
+                      "Value": "'#201F1E'"
                     }
                   }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F1E'"
+                    }
+                  }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
                 }
               }
             }
@@ -124,7 +156,7 @@
                                   "Source": "l"
                                 }
                               },
-                              "Property": "person_group"
+                              "Property": "group_label"
                             }
                           }
                         ],
@@ -132,7 +164,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Persons under 18 years'"
+                                "Value": "'Children under 18'"
                               }
                             }
                           ]
@@ -147,7 +179,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {}
+    "drillFilterOtherVisuals": true
   }
 }

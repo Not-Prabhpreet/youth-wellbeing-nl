@@ -17,6 +17,14 @@ table Findings
 
 		annotation SummarizationSetBy = User
 
+	column short
+		dataType: string
+		lineageTag: b926f318-2078-542f-9c81-0116b702dc2e
+		summarizeBy: none
+		sourceColumn: short
+
+		annotation SummarizationSetBy = User
+
 	column text
 		dataType: string
 		lineageTag: 231d1094-15c6-5f60-aeef-8dcd343b4736
@@ -71,10 +79,11 @@ table Findings
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "findings.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Selected = Table.SelectColumns(Promoted, {"id", "title", "text", "source", "filters", "calculation", "caveat", "follow_up"}),
+				    Selected = Table.SelectColumns(Promoted, {"id", "title", "short", "text", "source", "filters", "calculation", "caveat", "follow_up"}),
 				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
-				    Typed = Table.TransformColumnTypes(Blanks, {{"id", type text}, {"title", type text}, {"text", type text}, {"source", type text}, {"filters", type text}, {"calculation", type text}, {"caveat", type text}, {"follow_up", type text}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Blanks, {{"id", type text}, {"title", type text}, {"short", type text}, {"text", type text}, {"source", type text}, {"filters", type text}, {"calculation", type text}, {"caveat", type text}, {"follow_up", type text}}, "en-US")
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

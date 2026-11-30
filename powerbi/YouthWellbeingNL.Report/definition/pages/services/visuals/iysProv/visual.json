@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "iysProv",
   "position": {
     "x": 646,
-    "y": 76,
+    "y": 92,
     "z": 3000,
     "height": 300,
     "width": 610,
@@ -23,11 +23,12 @@
                       "Entity": "Geography"
                     }
                   },
-                  "Property": "geo"
+                  "Property": "geo_short"
                 }
               },
-              "queryRef": "Geography.geo",
-              "nativeQueryRef": "geo",
+              "queryRef": "Geography.geo_short",
+              "nativeQueryRef": "geo_short",
+              "active": true,
               "displayName": "Province"
             }
           ]
@@ -47,7 +48,7 @@
               },
               "queryRef": "Metrics.IYS Latest",
               "nativeQueryRef": "IYS Latest",
-              "displayName": "Per 100,000 youth"
+              "displayName": "Per 100,000"
             }
           ]
         }
@@ -65,13 +66,11 @@
                 "Property": "IYS Latest"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "labels": [
         {
@@ -86,7 +85,25 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1.0D"
+                  "Value": "1D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F1E'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
                 }
               }
             }
@@ -110,32 +127,6 @@
           }
         },
         {
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Geography"
-                          }
-                        },
-                        "Property": "geo"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Newfoundland and Labrador'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -148,9 +139,7 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "data": [
               {
@@ -164,7 +153,48 @@
                             "Entity": "Geography"
                           }
                         },
-                        "Property": "geo"
+                        "Property": "geo_short"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'NL'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#eb6834'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Geography"
+                          }
+                        },
+                        "Property": "geo_short"
                       }
                     },
                     "Right": {
@@ -176,16 +206,67 @@
                 }
               }
             ]
-          },
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
           "properties": {
-            "fill": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#eb6834'"
+                      "Value": "'#201F1E'"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -207,14 +288,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'IYS access rate by reporting province, 2025-2026 (per 100,000 youth 12-25)'"
+                  "Value": "'By province, 2025-26'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "15D"
                 }
               }
             },
@@ -223,7 +304,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0b0b0b'"
+                      "Value": "'#201F1E'"
                     }
                   }
                 }
@@ -239,20 +320,59 @@
           }
         }
       ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Per 100,000 people aged 12 to 25'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3B3A39'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'IYS access rate by reporting province, 2025-2026 (per 100,000 youth 12-25)'"
+                  "Value": "'By province, 2025-26. Per 100,000 people aged 12 to 25'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

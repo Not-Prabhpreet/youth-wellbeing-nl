@@ -1,21 +1,21 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU10",
       "reportVersionAtImport": {
-        "visual": "2.6.0",
-        "report": "3.0.0",
-        "page": "2.1.0"
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
       },
       "type": "SharedResources"
     },
     "customTheme": {
       "name": "YouthWellbeingNL.json",
       "reportVersionAtImport": {
-        "visual": "2.6.0",
-        "report": "3.0.0",
-        "page": "2.1.0"
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
       },
       "type": "RegisteredResources"
     }
@@ -49,5 +49,6 @@
     "defaultDrillFilterOtherVisuals": true,
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }

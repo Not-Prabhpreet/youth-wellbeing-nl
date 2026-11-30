@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "neetTrend",
   "position": {
     "x": 24,
-    "y": 196,
+    "y": 252,
     "z": 10000,
-    "height": 270,
+    "height": 248,
     "width": 610,
     "tabOrder": 10000
   },
@@ -28,7 +28,27 @@
               },
               "queryRef": "NEET.year",
               "nativeQueryRef": "year",
-              "displayName": "Year (Jan-Mar)"
+              "active": true,
+              "displayName": "Year"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Geography"
+                    }
+                  },
+                  "Property": "geo_short"
+                }
+              },
+              "queryRef": "Geography.geo_short",
+              "nativeQueryRef": "geo_short",
+              "displayName": "Area"
             }
           ]
         },
@@ -47,26 +67,7 @@
               },
               "queryRef": "Metrics.NEET %",
               "nativeQueryRef": "NEET %",
-              "displayName": "NEET rate (%)"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Geography"
-                    }
-                  },
-                  "Property": "geo"
-                }
-              },
-              "queryRef": "Geography.geo",
-              "nativeQueryRef": "geo",
-              "displayName": "Geography"
+              "displayName": "Rate"
             }
           ]
         }
@@ -86,11 +87,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "lineStyles": [
         {
@@ -106,6 +105,13 @@
               "expr": {
                 "Literal": {
                   "Value": "3L"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
                 }
               }
             }
@@ -128,6 +134,31 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F1E'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
             }
           }
         }
@@ -148,6 +179,24 @@
                   "Value": "false"
                 }
               }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F1E'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
             }
           }
         }
@@ -158,21 +207,50 @@
             "start": {
               "expr": {
                 "Literal": {
-                  "Value": "0.0D"
+                  "Value": "0D"
                 }
               }
             },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F1E'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1DFDD'"
+                    }
+                  }
                 }
               }
             },
             "end": {
               "expr": {
                 "Literal": {
-                  "Value": "25.0D"
+                  "Value": "25D"
                 }
               }
             }
@@ -181,32 +259,6 @@
       ],
       "dataPoint": [
         {
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Geography"
-                          }
-                        },
-                        "Property": "geo"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Newfoundland and Labrador'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          },
           "properties": {
             "fill": {
               "solid": {
@@ -219,9 +271,7 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "data": [
               {
@@ -235,19 +285,21 @@
                             "Entity": "Geography"
                           }
                         },
-                        "Property": "geo"
+                        "Property": "geo_short"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Canada'"
+                        "Value": "'NL'"
                       }
                     }
                   }
                 }
               }
             ]
-          },
+          }
+        },
+        {
           "properties": {
             "fill": {
               "solid": {
@@ -260,9 +312,7 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "data": [
               {
@@ -276,19 +326,21 @@
                             "Entity": "Geography"
                           }
                         },
-                        "Property": "geo"
+                        "Property": "geo_short"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Prince Edward Island'"
+                        "Value": "'Canada'"
                       }
                     }
                   }
                 }
               }
             ]
-          },
+          }
+        },
+        {
           "properties": {
             "fill": {
               "solid": {
@@ -301,9 +353,7 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "data": [
               {
@@ -317,19 +367,21 @@
                             "Entity": "Geography"
                           }
                         },
-                        "Property": "geo"
+                        "Property": "geo_short"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Nova Scotia'"
+                        "Value": "'PEI'"
                       }
                     }
                   }
                 }
               }
             ]
-          },
+          }
+        },
+        {
           "properties": {
             "fill": {
               "solid": {
@@ -342,9 +394,7 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "data": [
               {
@@ -358,19 +408,21 @@
                             "Entity": "Geography"
                           }
                         },
-                        "Property": "geo"
+                        "Property": "geo_short"
                       }
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'New Brunswick'"
+                        "Value": "'NS'"
                       }
                     }
                   }
                 }
               }
             ]
-          },
+          }
+        },
+        {
           "properties": {
             "fill": {
               "solid": {
@@ -380,6 +432,45 @@
                       "Value": "'#e87ba4'"
                     }
                   }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Geography"
+                          }
+                        },
+                        "Property": "geo_short"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'NB'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -401,14 +492,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'NEET rate, ages 15 to 29: NL vs Canada (% of age group, Jan-Mar average, StatCan 37-10-0196-01)'"
+                  "Value": "'Not in work or school, NL vs Canada'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "15D"
                 }
               }
             },
@@ -417,7 +508,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0b0b0b'"
+                      "Value": "'#201F1E'"
                     }
                   }
                 }
@@ -433,20 +524,59 @@
           }
         }
       ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ages 15 to 29, % of age group'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3B3A39'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'NEET rate, ages 15 to 29: NL vs Canada (% of age group, Jan-Mar average, StatCan 37-10-0196-01)'"
+                  "Value": "'Not in work or school, NL vs Canada. Ages 15 to 29, % of age group'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

@@ -91,6 +91,14 @@ table 'Low Income'
 
 		annotation SummarizationSetBy = User
 
+	column group_label
+		dataType: string
+		lineageTag: 21e1db5d-e400-5345-9417-426419b6841b
+		summarizeBy: none
+		sourceColumn: group_label
+
+		annotation SummarizationSetBy = User
+
 	column source_id
 		dataType: string
 		lineageTag: b4b8ea02-81a0-5ac4-9630-c0637a5191bb
@@ -105,10 +113,11 @@ table 'Low Income'
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "fact_low_income.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Selected = Table.SelectColumns(Promoted, {"year", "geo", "person_group", "income_line", "value_pct", "value_status", "quality_flag", "vector", "persons", "quality_label", "line_short", "source_id"}),
+				    Selected = Table.SelectColumns(Promoted, {"year", "geo", "person_group", "income_line", "value_pct", "value_status", "quality_flag", "vector", "persons", "quality_label", "line_short", "group_label", "source_id"}),
 				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
-				    Typed = Table.TransformColumnTypes(Blanks, {{"year", Int64.Type}, {"geo", type text}, {"person_group", type text}, {"income_line", type text}, {"value_pct", type number}, {"value_status", type text}, {"quality_flag", type text}, {"vector", type text}, {"persons", type number}, {"quality_label", type text}, {"line_short", type text}, {"source_id", type text}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Blanks, {{"year", Int64.Type}, {"geo", type text}, {"person_group", type text}, {"income_line", type text}, {"value_pct", type number}, {"value_status", type text}, {"quality_flag", type text}, {"vector", type text}, {"persons", type number}, {"quality_label", type text}, {"line_short", type text}, {"group_label", type text}, {"source_id", type text}}, "en-US")
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

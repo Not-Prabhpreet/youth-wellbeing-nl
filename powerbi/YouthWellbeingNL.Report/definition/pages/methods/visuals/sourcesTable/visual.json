@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "sourcesTable",
   "position": {
     "x": 24,
-    "y": 448,
+    "y": 524,
     "z": 3000,
-    "height": 260,
+    "height": 188,
     "width": 1232,
     "tabOrder": 3000
   },
@@ -23,27 +23,12 @@
                       "Entity": "Sources"
                     }
                   },
-                  "Property": "source_id"
-                }
-              },
-              "queryRef": "Sources.source_id",
-              "nativeQueryRef": "source_id",
-              "displayName": "ID"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Sources"
-                    }
-                  },
                   "Property": "provider"
                 }
               },
               "queryRef": "Sources.provider",
               "nativeQueryRef": "provider",
-              "displayName": "Provider"
+              "displayName": "Source"
             },
             {
               "field": {
@@ -68,27 +53,12 @@
                       "Entity": "Sources"
                     }
                   },
-                  "Property": "retrieved_utc"
-                }
-              },
-              "queryRef": "Sources.retrieved_utc",
-              "nativeQueryRef": "retrieved_utc",
-              "displayName": "Retrieved (UTC)"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Sources"
-                    }
-                  },
                   "Property": "status"
                 }
               },
               "queryRef": "Sources.status",
               "nativeQueryRef": "status",
-              "displayName": "Status"
+              "displayName": "How it was used"
             },
             {
               "field": {
@@ -98,12 +68,12 @@
                       "Entity": "Sources"
                     }
                   },
-                  "Property": "landing_url"
+                  "Property": "retrieved_utc"
                 }
               },
-              "queryRef": "Sources.landing_url",
-              "nativeQueryRef": "landing_url",
-              "displayName": "Link"
+              "queryRef": "Sources.retrieved_utc",
+              "nativeQueryRef": "retrieved_utc",
+              "displayName": "Downloaded"
             }
           ]
         }
@@ -123,11 +93,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -142,27 +110,117 @@
           }
         }
       ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F3A5F'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#201F1E'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F7F6F4'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "columnWidth": [
         {
           "properties": {
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "34.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sources.source_id"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "250.0D"
+                  "Value": "420D"
                 }
               }
             }
@@ -176,7 +234,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "190.0D"
+                  "Value": "280D"
                 }
               }
             }
@@ -190,21 +248,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sources.retrieved_utc"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "150.0D"
+                  "Value": "300D"
                 }
               }
             }
@@ -218,39 +262,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "440.0D"
+                  "Value": "200D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Sources.landing_url"
-          }
-        }
-      ],
-      "values": [
-        {
-          "properties": {
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
+            "metadata": "Sources.retrieved_utc"
           }
         }
       ]
@@ -269,14 +287,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sources (full manifest with checksums and licences: data/metadata/source_manifest.csv)'"
+                  "Value": "'Sources'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "15D"
                 }
               }
             },
@@ -285,7 +303,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0b0b0b'"
+                      "Value": "'#201F1E'"
                     }
                   }
                 }
@@ -307,13 +325,14 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sources (full manifest with checksums and licences: data/metadata/source_manifest.csv)'"
+                  "Value": "'Sources. '"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
