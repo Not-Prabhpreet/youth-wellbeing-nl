@@ -661,20 +661,31 @@ def build_pages(M):
         "Source: CIHI, October 2026."]))
     pages.append(p)
 
-    # 5. Data & methods ---------------------------------------------------------------------------
-    p = Page("methods", "Data & Methods")
-    header(p, "Data & Methods",
-           "Every number comes from a published table. Missing values are left blank, never set to zero.")
-    p.add("findingsTable", 24, 92, 1232, 420,
-          table([(C("Findings", "title"), "Finding"), (C("Findings", "text"), "What the data shows"),
-                 (C("Findings", "caveat"), "Keep in mind")],
-                sort=[(C("Findings", "id"), "Ascending")], wrap=True, widths=[300, 520, 380]),
-          title="Findings in detail")
-    p.add("sourcesTable", 24, 524, 1232, 188,
-          table([(C("Sources", "provider"), "Source"), (C("Sources", "table_id"), "Table"),
-                 (C("Sources", "status"), "How it was used"), (C("Sources", "retrieved_utc"), "Downloaded")],
-                sort=[(C("Sources", "source_id"), "Ascending")], wrap=True, widths=[420, 280, 300, 200]),
-          title="Sources")
+    # 5. About the data ---------------------------------------------------------------------------
+    p = Page("methods", "About the Data")
+    header(p, "About the Data", "Where the numbers come from, and a few things to keep in mind.")
+
+    def card_text(title, lines):
+        paras = [[(title, 20, True, NAVY)], [(" ", 8, False, TEXT)]]
+        for t, sub in lines:
+            paras += [[(t, 16, True, TEXT)], [(sub, 14.5, False, TEXT2)], [(" ", 10, False, TEXT)]]
+        return textbox(paras, bg="#FFFFFF", border=True)
+
+    p.add("sourcesNote", 24, 100, 608, 470, card_text("Where the numbers come from", [
+        ("Work and school", "Statistics Canada, Labour Force Survey"),
+        ("Poverty", "Statistics Canada, Canadian Income Survey"),
+        ("Youth services", "Canadian Institute for Health Information (CIHI)"),
+        ("Housing", "Government of Canada, National Shelter Study"),
+    ]))
+    p.add("goodToKnow", 648, 100, 608, 470, card_text("Good to know", [
+        ("Years differ between charts", "Each chart uses the latest year its source has."),
+        ("Blanks are blanks", "Missing or hidden numbers are left out, not shown as zero."),
+        ("Use is not need", "Youth service numbers show who used services, not who needed them."),
+        ("Province-wide figures", "They describe the population, not the effect of any program."),
+    ]))
+    p.add("repoNote", 24, 586, 1232, 64, textbox([[
+        ("Full method, code and data: github.com/Not-Prabhpreet/youth-wellbeing-nl", 14, False, TEXT2)]],
+        bg="#FFFFFF", border=True))
     pages.append(p)
     return pages
 

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Data & Methods",
+                    "value": "About the Data",
                     "textStyle": {
                       "fontSize": "22pt",
                       "fontWeight": "bold",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Every number comes from a published table. Missing values are left blank, never set to zero.",
+                    "value": "Where the numbers come from, and a few things to keep in mind.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "fontWeight": "normal",
