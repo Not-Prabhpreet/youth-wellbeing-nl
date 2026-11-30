@@ -2,7 +2,7 @@
 
 A Power BI dashboard on how young people in Newfoundland and Labrador are doing with work, school, income and youth services, compared with Canada and the other Atlantic provinces. It uses public data from Statistics Canada and CIHI, cleaned and checked with Python.
 
-**[View the live dashboard](https://app.powerbi.com/view?r=eyJrIjoiN2ZiNzQ4MmUtMDRlZC00Y2I4LWI4ZmQtYmY2NzE3ZjhiYzliIiwidCI6IjE0NmY1MTZlLTg0YTctNGJjOC05ZjVhLTA0Y2I5ZDk4MDkxZCJ9)**
+**[View the live dashboard](https://app.powerbi.com/view?r=eyJrIjoiNmQ1YTViNTktZjdkOS00OTE0LThhM2MtMWQxNTVkZTE0YjJiIiwidCI6IjE0NmY1MTZlLTg0YTctNGJjOC05ZjVhLTA0Y2I5ZDk4MDkxZCJ9)**
 
 ![Overview](powerbi/screenshots/01_overview.png)
 
