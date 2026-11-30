@@ -735,6 +735,16 @@ def build_report(metrics):
               "height": 720, "width": 1280}
         if p.filters:
             pj["filterConfig"] = {"filters": p.filters}
+        # Clicking a chart must not filter the rest of the page: the cards and charts are pinned to NL/Canada,
+        # so a click on e.g. PEI would blank them. Only the dropdown slicers filter other visuals.
+        seen = {(i["source"], i["target"]) for i in p.interactions}
+        charts = [v["name"] for v in p.visuals if "query" in v["visual"]]
+        for src in charts:
+            if p.visuals[[v["name"] for v in p.visuals].index(src)]["visual"]["visualType"] == "slicer":
+                continue
+            for tgt in charts:
+                if tgt != src and (src, tgt) not in seen:
+                    p.interactions.append({"source": src, "target": tgt, "type": "NoFilter"})
         if p.interactions:
             pj["visualInteractions"] = p.interactions
         jwrite(d / "pages" / p.name / "page.json", pj)

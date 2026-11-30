@@ -4,5 +4,67 @@
   "displayName": "Support Services",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "iysTrend",
+      "target": "iysProv",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysTrend",
+      "target": "iysAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysTrend",
+      "target": "iysTable",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysProv",
+      "target": "iysTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysProv",
+      "target": "iysAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysProv",
+      "target": "iysTable",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysAge",
+      "target": "iysTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysAge",
+      "target": "iysProv",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysAge",
+      "target": "iysTable",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysTable",
+      "target": "iysTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysTable",
+      "target": "iysProv",
+      "type": "NoFilter"
+    },
+    {
+      "source": "iysTable",
+      "target": "iysAge",
+      "type": "NoFilter"
+    }
+  ]
 }

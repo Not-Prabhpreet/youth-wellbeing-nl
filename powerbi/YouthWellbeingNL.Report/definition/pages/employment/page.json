@@ -15,6 +15,206 @@
       "source": "slNeetGender",
       "target": "neetGender",
       "type": "NoFilter"
+    },
+    {
+      "source": "neetSel",
+      "target": "slNeetAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetSel",
+      "target": "slNeetGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetSel",
+      "target": "slLabAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetSel",
+      "target": "slLabGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetSel",
+      "target": "urSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetSel",
+      "target": "neetGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetSel",
+      "target": "neetGap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetSel",
+      "target": "erSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "urSel",
+      "target": "slNeetAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "urSel",
+      "target": "slNeetGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "urSel",
+      "target": "slLabAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "urSel",
+      "target": "slLabGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "urSel",
+      "target": "neetSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "urSel",
+      "target": "neetGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "urSel",
+      "target": "neetGap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "urSel",
+      "target": "erSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGender",
+      "target": "slNeetAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGender",
+      "target": "slNeetGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGender",
+      "target": "slLabAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGender",
+      "target": "slLabGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGender",
+      "target": "neetSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGender",
+      "target": "urSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGender",
+      "target": "neetGap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGender",
+      "target": "erSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGap",
+      "target": "slNeetAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGap",
+      "target": "slNeetGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGap",
+      "target": "slLabAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGap",
+      "target": "slLabGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGap",
+      "target": "neetSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGap",
+      "target": "urSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGap",
+      "target": "neetGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "neetGap",
+      "target": "erSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "erSel",
+      "target": "slNeetAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "erSel",
+      "target": "slNeetGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "erSel",
+      "target": "slLabAge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "erSel",
+      "target": "slLabGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "erSel",
+      "target": "neetSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "erSel",
+      "target": "urSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "erSel",
+      "target": "neetGender",
+      "type": "NoFilter"
+    },
+    {
+      "source": "erSel",
+      "target": "neetGap",
+      "type": "NoFilter"
     }
   ]
 }

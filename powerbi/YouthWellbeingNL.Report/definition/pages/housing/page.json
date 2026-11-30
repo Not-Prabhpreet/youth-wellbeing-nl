@@ -4,5 +4,52 @@
   "displayName": "Income & Housing",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "povSel",
+      "target": "slGroup",
+      "type": "NoFilter"
+    },
+    {
+      "source": "povSel",
+      "target": "povAtl",
+      "type": "NoFilter"
+    },
+    {
+      "source": "povSel",
+      "target": "shelter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "povAtl",
+      "target": "slGroup",
+      "type": "NoFilter"
+    },
+    {
+      "source": "povAtl",
+      "target": "povSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "povAtl",
+      "target": "shelter",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shelter",
+      "target": "slGroup",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shelter",
+      "target": "povSel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shelter",
+      "target": "povAtl",
+      "type": "NoFilter"
+    }
+  ]
 }
