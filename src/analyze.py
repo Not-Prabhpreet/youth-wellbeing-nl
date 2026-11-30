@@ -2,7 +2,6 @@
 
 Outputs
   data/processed/metrics.json   headline values, gaps, changes and the findings
-  data/processed/series.json    compact series for the web dashboard
   docs/figures/*.png            static charts for the README and research brief
 
 Rules: gaps are percentage points (pts) between rates for the same definition, period, age
@@ -196,84 +195,84 @@ def build_metrics():
 # ---------------------------------------------------------------------------------------------
 def findings(M):
     n, lb, li, iy = M["neet"], M["labour"], M["low_income"], M["iys"]
-    g = n["gap_latest"]
-    gp = n["gap_pre"]
-    ch = n["nl_change_since_pre"]
+    g, gp, ch = n["gap_latest"], n["gap_pre"], n["nl_change_since_pre"]
+    a20 = n["by_age"]["20 to 24 years"]
+    gg = n["gender"]
+
+    def sig(t):
+        return "a real difference, not sampling noise" if t["significant_95"] else "within the margin of error"
+
     return [
-        {"id": "F1", "title": "NL's NEET rate is still above Canada's, but the gap is smaller than before the pandemic",
-         "text": f"In {n['period_label']}, {n['nl']:.0f}% of NL youth aged 15 to 29 were not in employment, education or "
-                 f"training, against {n['ca']:.0f}% nationally: a gap of {g['diff_pts']:+.0f} pts (95% interval "
-                 f"{g['ci95'][0]:+.1f} to {g['ci95'][1]:+.1f}). In {M['pre_pandemic_year']} the gap was "
-                 f"{gp['diff_pts']:+.0f} pts ({n['nl_pre']:.0f}% vs {n['ca_pre']:.0f}%). NL was above Canada in "
-                 f"{n['nl_years_above_ca']} of {n['years']} years since 2015. The difference is largest at ages 20 to 24 "
-                 f"({n['by_age']['20 to 24 years']['nl']:.0f}% vs {n['by_age']['20 to 24 years']['ca']:.0f}%), the only "
-                 f"published age band where it is outside sampling error this year.",
-         "source": "StatCan 37-10-0196-01", "filters": "Total, all education levels; NEET sub-total; 15 to 29; total gender; "
-                                                      "January-March average",
-         "calculation": "NL minus Canada, percentage points; 95% interval = diff +- 1.96 x sqrt(SE_NL^2 + SE_CA^2)",
-         "caveat": f"NL's own change since {M['pre_pandemic_year']} ({ch['diff_pts']:+.0f} pts) is "
-                   f"{'outside' if ch['significant_95'] else 'within'} sampling error. Rates are rounded to whole "
-                   "percents and cover January-March only, so they miss summer work.",
-         "follow_up": "Which NEET youth in NL are looking for work and which are outside the labour force (caregiving, "
-                      "illness or disability, discouragement), and does that mix differ by region of the province?"},
-        {"id": "F2", "title": "Young men in NL are more often NEET than young women, in every year since 2015",
-         "text": f"In {n['period_label']}, {n['gender']['men']:.0f}% of young men+ and {n['gender']['women']:.0f}% of young "
-                 f"women+ (15 to 29) in NL were NEET. Men+ were higher in {n['gender']['years_men_higher']} of "
-                 f"{n['gender']['years']} years. The youth unemployment rate shows the same direction in "
-                 f"{lb['latest_year']}: {lb['ur_men']}% for men+ and {lb['ur_women']}% for women+ aged 15 to 24.",
-         "source": "StatCan 37-10-0196-01; 14-10-0327-01",
-         "filters": "NEET sub-total, all education levels, 15 to 29, by gender; unemployment rate 15 to 24 by gender",
-         "calculation": "Men+ minus women+, percentage points",
-         "caveat": f"The {n['latest_year']} NEET gender gap ({n['gender']['gap']['diff_pts']:+.0f} pts) is "
-                   + ("outside sampling error at the 95% level" if n['gender']['gap']['significant_95'] else
-                      "within sampling error on its own; the consistency across years is the stronger evidence")
-                   + ". Gender categories are StatCan's Men+ and Women+ (non-binary people are distributed into "
-                     "these two groups for confidentiality).",
-         "follow_up": "Is the gap concentrated in particular ages (e.g. 25 to 29) or education levels, and what do "
-                      "young men in NL report as reasons for not working or studying?"},
-        {"id": "F3", "title": "NL youth unemployment is high, but the gap with Canada narrowed mainly because Canada's rate rose",
-         "text": f"Youth unemployment (15 to 24) in NL was {lb['ur_nl']}% in {lb['latest_year']} vs {lb['ur_ca']}% in "
-                 f"Canada ({lb['ur_gap']:+.1f} pts). In {M['pre_pandemic_year']} it was {lb['ur_nl_pre']}% vs "
-                 f"{lb['ur_ca_pre']}% ({lb['ur_gap_pre']:+.1f} pts). Since then NL changed by "
-                 f"{lb['ur_nl_change_pre']:+.1f} pts and Canada by {lb['ur_ca_change_pre']:+.1f} pts. Teen (15 to 19) "
-                 f"unemployment in NL was {lb['teen_ur_nl']}% ({lb['teen_ur_ca']}% nationally).",
-         "source": "StatCan 14-10-0327-01", "filters": "Annual averages; total gender; 15 to 24 and 15 to 19",
-         "calculation": "Percentage-point differences between published rates",
-         "caveat": "This annual table publishes no standard errors, so the gap is described, not tested. "
-                   "Unemployment counts only people looking for work; it is a different measure from NEET.",
-         "follow_up": "Is the recent rise in NL teen unemployment linked to fewer entry-level or seasonal jobs, and "
-                      "is it visible in monthly LFS data for 2026?"},
-        {"id": "F4", "title": "Poverty among NL children and among people living outside a family rose after 2021",
-         "text": f"Under the official poverty line (MBM 2023 base), NL children under 18 went from "
-                 f"{li['children']['nl_first']}% in {li['children']['first_year']} to a peak of "
-                 f"{li['children']['nl_peak']['value']}% in {li['children']['nl_peak']['year']} and "
-                 f"{li['children']['nl']}% in {li['children']['latest_year']} (Canada {li['children']['ca']}%). "
-                 f"For people under 65 not living in an economic family, a group that includes many young adults "
-                 f"living alone or with roommates, the NL rate was {li['unattached']['nl']}% in "
-                 f"{li['unattached']['latest_year']} (Canada {li['unattached']['ca']}%), the highest of the four "
-                 f"Atlantic provinces.",
-         "source": "StatCan 11-10-0135-01",
-         "filters": "Market basket measure, 2023 base; percentage of persons in low income",
+        {"id": "1", "title": "More young people are out of work and school in NL than in Canada, but the gap has halved",
+         "short": f"{n['nl']:.0f}% in NL vs {n['ca']:.0f}% in Canada. The gap was {gp['diff_pts']:.0f} points in 2019.",
+         "text": f"In early {n['latest_year']}, {n['nl']:.0f}% of 15 to 29 year olds in NL were not working, studying or in "
+                 f"training. Across Canada it was {n['ca']:.0f}%. That {g['diff_pts']:.0f}-point gap is down from "
+                 f"{gp['diff_pts']:.0f} points in 2019, though NL has been higher every year since 2015. The gap is "
+                 f"biggest for 20 to 24 year olds ({a20['nl']:.0f}% vs {a20['ca']:.0f}%).",
+         "source": "Statistics Canada, table 37-10-0196-01",
+         "filters": "All education levels, all genders, ages 15 to 29, January to March average",
+         "calculation": "NL rate minus Canada rate, in percentage points. Margin of error from the published standard errors.",
+         "caveat": f"NL's own drop since 2019 ({ch['diff_pts']:+.0f} points) is {sig(ch)}. Rates are rounded to whole "
+                   "numbers and only cover January to March, so summer jobs are not counted.",
+         "follow_up": "How many of these young people are looking for work, and how many are not (because of caregiving, "
+                      "illness or discouragement)? Does it differ across the province?"},
+        {"id": "2", "title": "Young men are more likely than young women to be out of work and school",
+         "short": f"{gg['men']:.0f}% of young men vs {gg['women']:.0f}% of young women. Men have been higher every year since 2015.",
+         "text": f"In early {n['latest_year']}, {gg['men']:.0f}% of young men in NL were not working or studying, compared "
+                 f"with {gg['women']:.0f}% of young women. Men have been higher every year since 2015. Unemployment "
+                 f"shows the same pattern: {lb['ur_men']}% for men and {lb['ur_women']}% for women aged 15 to 24 in "
+                 f"{lb['latest_year']}.",
+         "source": "Statistics Canada, tables 37-10-0196-01 and 14-10-0327-01",
+         "filters": "Ages 15 to 29 (NEET) and 15 to 24 (unemployment), by gender",
+         "calculation": "Men minus women, in percentage points",
+         "caveat": f"This year's gap ({gg['gap']['diff_pts']:.0f} points) is {sig(gg['gap'])}. Statistics Canada "
+                   "reports two gender groups, Men+ and Women+, and places non-binary people within them.",
+         "follow_up": "Is the gap mostly among older youth (25 to 29) or those without a diploma, and why are young men "
+                      "not working or studying?"},
+        {"id": "3", "title": "Youth unemployment in NL is high, but the gap with Canada closed mostly because Canada got worse",
+         "short": f"{lb['ur_nl']}% in NL vs {lb['ur_ca']}% in Canada. Canada is up {lb['ur_ca_change_pre']:.1f} points since 2019.",
+         "text": f"{lb['ur_nl']}% of NL's 15 to 24 year olds in the labour force were unemployed in {lb['latest_year']}, "
+                 f"against {lb['ur_ca']}% nationally. In 2019 the figures were {lb['ur_nl_pre']}% and {lb['ur_ca_pre']}%. "
+                 f"NL moved {lb['ur_nl_change_pre']:+.1f} points since then, Canada {lb['ur_ca_change_pre']:+.1f}. "
+                 f"Teen unemployment (15 to 19) in NL was {lb['teen_ur_nl']}%.",
+         "source": "Statistics Canada, table 14-10-0327-01", "filters": "Annual averages, all genders",
+         "calculation": "Difference between published rates, in percentage points",
+         "caveat": "This table has no margins of error, so the gap is described, not tested. Unemployment only counts "
+                   "people looking for work, so it is not the same as the NEET rate.",
+         "follow_up": "Is the rise in teen unemployment linked to fewer entry-level or seasonal jobs? Do the 2026 "
+                      "monthly figures show the same thing?"},
+        {"id": "4", "title": "Child poverty in NL rose after the pandemic, and people living on their own are hit hardest",
+         "short": f"{li['children']['nl']}% of children in {li['children']['latest_year']} (peak {li['children']['nl_peak']['value']}% "
+                  f"in {li['children']['nl_peak']['year']}). {li['unattached']['nl']}% for adults living on their own.",
+         "text": f"Using Canada's official poverty line, {li['children']['nl_first']}% of NL children lived in poverty in "
+                 f"{li['children']['first_year']}. That rose to {li['children']['nl_peak']['value']}% in "
+                 f"{li['children']['nl_peak']['year']} and was {li['children']['nl']}% in {li['children']['latest_year']} "
+                 f"(Canada {li['children']['ca']}%). For adults under 65 who live alone or with roommates, a group with "
+                 f"many young adults, it was {li['unattached']['nl']}% (Canada {li['unattached']['ca']}%), the highest in "
+                 "Atlantic Canada.",
+         "source": "Statistics Canada, table 11-10-0135-01",
+         "filters": "Market Basket Measure, 2023 base; share of people below the line",
          "calculation": "Published percentages; differences in percentage points",
-         "caveat": f"No youth age band is published, so this is context, not a youth poverty rate. NL child "
-                   f"estimates carry quality flag {li['children']['nl_flag']} ('acceptable') and earlier years "
-                   f"{li['children']['nl_flag_first']} ('use with caution'). 2020-2021 were lowered by temporary "
-                   "pandemic benefits.",
-         "follow_up": "Can a custom CIS tabulation for ages 18 to 29 in NL be requested to measure young-adult "
-                      "poverty directly?"},
-        {"id": "F5", "title": "Integrated Youth Services reached about 0.8% of NL youth aged 12 to 25 in 2025-2026",
-         "text": f"CIHI reports {iy['nl_youth']:,} NL youth served through IYS in {iy['latest_fy']} "
-                 f"({iy['nl_rate']:.0f} per 100,000 youth aged 12 to 25; Canada {iy['ca_rate']:.0f}), with "
-                 f"{iy['nl_visits']:,} visits (about {iy['visits_per_youth_nl']:.0f} per youth served). The rate was "
-                 f"highest at ages 18 to 21 ({iy['nl_by_age'].get('18 to 21', 0):.0f} per 100,000).",
-         "source": "CIHI indicator 885 (data file, October 2026 release)",
-         "filters": "Headline rate (no breakdown) and age-group breakdown; fiscal years",
-         "calculation": "Published crude rate = youth served / youth population x 100,000 (checked)",
-         "caveat": "Use of services is not need, quality or outcome. NL coverage was partial in 2022-2023 and "
-                   "2023-2024, CIHI warns that reporting practices changed in 2024-2025 and 2025-2026, and the "
-                   f"Canada figure covers only the {len(iy['reporting_jurisdictions'])} reporting provinces.",
-         "follow_up": "How does IYS reach vary by region within NL, and what share of youth who need mental health or "
-                      "substance use support reach any service?"},
+         "caveat": "There is no published poverty rate for youth specifically, so these groups are the closest available. "
+                   "NL child figures are rated 'acceptable' or 'use with caution' for reliability. Pandemic benefits "
+                   "lowered poverty in 2020 and 2021.",
+         "follow_up": "Could Statistics Canada provide a custom poverty estimate for 18 to 29 year olds in NL?"},
+        {"id": "5", "title": f"About 1 in {round(iy['nl_pop'] / iy['nl_youth'], -1):.0f} NL youth used Integrated Youth "
+                            f"Services in {iy['latest_fy']}",
+         "short": f"{iy['nl_youth']:,} young people, or {iy['nl_rate']:.0f} per 100,000 (Canada {iy['ca_rate']:.0f}). "
+                  "Highest among 18 to 21 year olds.",
+         "text": f"{iy['nl_youth']:,} young people aged 12 to 25 in NL used Integrated Youth Services in "
+                 f"{iy['latest_fy']}, or {iy['nl_rate']:.0f} per 100,000 (Canada {iy['ca_rate']:.0f}). They made "
+                 f"{iy['nl_visits']:,} visits, about {iy['visits_per_youth_nl']:.0f} each. Use was highest among 18 to "
+                 f"21 year olds ({iy['nl_by_age'].get('18 to 21', 0):.0f} per 100,000).",
+         "source": "CIHI, Youth age 12 to 25 who accessed Integrated Youth Services (October 2026 data)",
+         "filters": "Provincial totals and age groups, fiscal years",
+         "calculation": "CIHI's rate: youth served divided by youth population, times 100,000 (checked)",
+         "caveat": "This counts who used services, not who needed them or how it went. NL's data was incomplete before "
+                   "2024-25, reporting changed after that, and the Canada figure only covers "
+                   f"{len(iy['reporting_jurisdictions'])} provinces.",
+         "follow_up": "How does use vary across regions of NL, and how many young people who need support never reach "
+                      "a service?"},
     ]
 
 
@@ -339,55 +338,14 @@ def figures(M, data):
 
 
 # ---------------------------------------------------------------------------------------------
-def site_series(data):
-    """Compact series for the web dashboard (one key per chart)."""
-    v, se, ur, er, pr, urm, urw, teen, neet, li, iys = data
-
-    def frame(df, geos=ATL_ORDER):
-        df = df.sort_index()
-        return {"years": [int(y) for y in df.index],
-                "series": {SHORT[g]: [r1(x) for x in df[g].tolist()] for g in geos if g in df}}
-
-    out = {"neet": frame(v), "neet_se": frame(se, [FOCUS, BENCHMARK])}
-    for age in ["15 to 19 years", "20 to 24 years", "25 to 29 years"]:
-        out[f"neet_{age[:2]}_{age[6:8]}"] = frame(neet_series(neet, age)[0], [FOCUS, BENCHMARK])
-    for gname in ["Men+", "Women+"]:
-        out[f"neet_{gname[:-1].lower()}"] = frame(neet_series(neet, gender=gname)[0], [FOCUS, BENCHMARK])
-    out["ur"] = frame(ur.loc[ur.index >= 2015])
-    out["er"] = frame(er.loc[er.index >= 2015])
-    out["pr"] = frame(pr.loc[pr.index >= 2015])
-    out["ur_men"] = frame(urm.loc[urm.index >= 2015], [FOCUS, BENCHMARK])
-    out["ur_women"] = frame(urw.loc[urw.index >= 2015], [FOCUS, BENCHMARK])
-    out["ur_teen"] = frame(teen.loc[teen.index >= 2015], [FOCUS, BENCHMARK])
-    for key, grp in [("pov_children", "Persons under 18 years"), ("pov_adults", "Persons 18 to 64 years"),
-                     ("pov_unattached", "Non-seniors not in an economic family"), ("pov_all", "All persons")]:
-        s, q = low_income_series(li, grp)
-        out[key] = frame(s)
-        out[key]["flags"] = {SHORT[g]: [x if isinstance(x, str) else "" for x in q[g].tolist()] for g in ATL_ORDER}
-        s18, _ = low_income_series(li, grp, MBM18)
-        out[key + "_2018base"] = frame(s18)
-    h = iys[iys["breakdown"] == "Not applicable"]
-    out["iys"] = [{"geo": SHORT.get(r.geo, r.geo), "fy": r.fiscal_year, "rate": r1(r.rate_per_100k),
-                   "youth": None if pd.isna(r.youth_served) else int(r.youth_served),
-                   "visits": None if pd.isna(r.visits) else int(r.visits), "coverage": r.coverage if isinstance(
-                       r.coverage, str) else "", "sites": None if pd.isna(r.sites) else int(r.sites)}
-                  for r in h.itertuples() if r.geo in SHORT]
-    a = iys[(iys["geo"] == FOCUS) & (iys["breakdown"] == "Age group") & iys["rate_per_100k"].notna()]
-    out["iys_age"] = [{"fy": r.fiscal_year, "age": r.breakdown_value, "rate": r1(r.rate_per_100k)} for r in a.itertuples()]
-    ctx = load("context_housing")
-    out["housing"] = ctx.to_dict(orient="records")
-    return out
-
-
 def main():
     M, data = build_metrics()
     M["findings"] = findings(M)
     METRICS_JSON.write_text(json.dumps(M, indent=2, default=str), encoding="utf-8")
-    (PROCESSED_DIR / "series.json").write_text(json.dumps(site_series(data), default=str), encoding="utf-8")
     figures(M, data)
     for f in M["findings"]:
-        print(f"  {f['id']}: {f['title']}")
-    print(f"  metrics.json, series.json and {len(list(FIG_DIR.glob('*.png')))} figures written")
+        print(f"  {f['id']}. {f['title']}")
+    print(f"  metrics.json and {len(list(FIG_DIR.glob('*.png')))} figures written")
 
 
 if __name__ == "__main__":

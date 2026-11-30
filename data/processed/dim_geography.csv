@@ -1,15 +1,15 @@
-geo,geo_code,is_atlantic,geo_group,geo_sort
-Newfoundland and Labrador,NL,1,Newfoundland and Labrador,1
-Prince Edward Island,PE,1,Other Atlantic,2
-Nova Scotia,NS,1,Other Atlantic,3
-New Brunswick,NB,1,Other Atlantic,4
-Quebec,QC,0,Other provinces,5
-Ontario,ON,0,Other provinces,6
-Manitoba,MB,0,Other provinces,7
-Saskatchewan,SK,0,Other provinces,8
-Alberta,AB,0,Other provinces,9
-British Columbia,BC,0,Other provinces,10
-Canada,CA,0,Canada,11
-Yukon,YT,0,Territories,20
-Northwest Territories,NT,0,Territories,21
-Nunavut,NU,0,Territories,22
+geo,geo_code,geo_short,is_atlantic,geo_group,geo_sort
+Newfoundland and Labrador,NL,NL,1,Newfoundland and Labrador,1
+Prince Edward Island,PE,PEI,1,Other Atlantic,2
+Nova Scotia,NS,NS,1,Other Atlantic,3
+New Brunswick,NB,NB,1,Other Atlantic,4
+Quebec,QC,QC,0,Other provinces,5
+Ontario,ON,ON,0,Other provinces,6
+Manitoba,MB,MB,0,Other provinces,7
+Saskatchewan,SK,SK,0,Other provinces,8
+Alberta,AB,AB,0,Other provinces,9
+British Columbia,BC,BC,0,Other provinces,10
+Canada,CA,Canada,0,Canada,11
+Yukon,YT,YT,0,Territories,20
+Northwest Territories,NT,NT,0,Territories,21
+Nunavut,NU,NU,0,Territories,22

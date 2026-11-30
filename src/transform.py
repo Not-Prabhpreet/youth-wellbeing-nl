@@ -78,6 +78,10 @@ def labour():
 
 LOW_INCOME_GROUPS = ["All persons", "Persons under 18 years", "Persons 18 to 64 years",
                      "Non-seniors not in an economic family", "Men+, 18 to 64 years", "Women+, 18 to 64 years"]
+GROUP_LABELS = {"All persons": "Everyone", "Persons under 18 years": "Children under 18",
+                "Persons 18 to 64 years": "Adults 18 to 64",
+                "Non-seniors not in an economic family": "Adults under 65 living alone or with non-family",
+                "Men+, 18 to 64 years": "Men 18 to 64", "Women+, 18 to 64 years": "Women 18 to 64"}
 LOW_INCOME_LINES = ["Market basket measure, 2023 base", "Market basket measure, 2018 base",
                     "Low income measure after tax"]
 
@@ -98,6 +102,7 @@ def low_income():
     out["line_short"] = out["income_line"].map({"Market basket measure, 2023 base": "MBM 2023 base",
                                                 "Market basket measure, 2018 base": "MBM 2018 base",
                                                 "Low income measure after tax": "LIM-AT"})
+    out["group_label"] = out["person_group"].map(GROUP_LABELS)
     out["source_id"] = "C"
     return out.sort_values(["geo", "income_line", "person_group", "year"])
 
@@ -136,9 +141,12 @@ def dim_geography():
     for i, (name, code, atl) in enumerate(GEOS):
         group = "Newfoundland and Labrador" if code == "NL" else "Canada" if code == "CA" else \
             "Other Atlantic" if atl else "Other provinces"
-        rows.append({"geo": name, "geo_code": code, "is_atlantic": int(atl), "geo_group": group, "geo_sort": i + 1})
+        short = {"CA": "Canada", "PE": "PEI"}.get(code, code)
+        rows.append({"geo": name, "geo_code": code, "geo_short": short, "is_atlantic": int(atl), "geo_group": group,
+                     "geo_sort": i + 1})
     for i, t in enumerate(["Yukon", "Northwest Territories", "Nunavut"]):
-        rows.append({"geo": t, "geo_code": ["YT", "NT", "NU"][i], "is_atlantic": 0, "geo_group": "Territories",
+        rows.append({"geo": t, "geo_code": ["YT", "NT", "NU"][i], "geo_short": ["YT", "NT", "NU"][i], "is_atlantic": 0,
+                     "geo_group": "Territories",
                      "geo_sort": 20 + i})
     return pd.DataFrame(rows)
 

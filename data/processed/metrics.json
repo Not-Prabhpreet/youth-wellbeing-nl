@@ -312,54 +312,59 @@
   },
   "findings": [
     {
-      "id": "F1",
-      "title": "NL's NEET rate is still above Canada's, but the gap is smaller than before the pandemic",
-      "text": "In January-March 2026, 15% of NL youth aged 15 to 29 were not in employment, education or training, against 12% nationally: a gap of +3 pts (95% interval +1.0 to +5.0). In 2019 the gap was +6 pts (17% vs 11%). NL was above Canada in 12 of 12 years since 2015. The difference is largest at ages 20 to 24 (21% vs 12%), the only published age band where it is outside sampling error this year.",
-      "source": "StatCan 37-10-0196-01",
-      "filters": "Total, all education levels; NEET sub-total; 15 to 29; total gender; January-March average",
-      "calculation": "NL minus Canada, percentage points; 95% interval = diff +- 1.96 x sqrt(SE_NL^2 + SE_CA^2)",
-      "caveat": "NL's own change since 2019 (-2 pts) is within sampling error. Rates are rounded to whole percents and cover January-March only, so they miss summer work.",
-      "follow_up": "Which NEET youth in NL are looking for work and which are outside the labour force (caregiving, illness or disability, discouragement), and does that mix differ by region of the province?"
+      "id": "1",
+      "title": "More young people are out of work and school in NL than in Canada, but the gap has halved",
+      "short": "15% in NL vs 12% in Canada. The gap was 6 points in 2019.",
+      "text": "In early 2026, 15% of 15 to 29 year olds in NL were not working, studying or in training. Across Canada it was 12%. That 3-point gap is down from 6 points in 2019, though NL has been higher every year since 2015. The gap is biggest for 20 to 24 year olds (21% vs 12%).",
+      "source": "Statistics Canada, table 37-10-0196-01",
+      "filters": "All education levels, all genders, ages 15 to 29, January to March average",
+      "calculation": "NL rate minus Canada rate, in percentage points. Margin of error from the published standard errors.",
+      "caveat": "NL's own drop since 2019 (-2 points) is within the margin of error. Rates are rounded to whole numbers and only cover January to March, so summer jobs are not counted.",
+      "follow_up": "How many of these young people are looking for work, and how many are not (because of caregiving, illness or discouragement)? Does it differ across the province?"
     },
     {
-      "id": "F2",
-      "title": "Young men in NL are more often NEET than young women, in every year since 2015",
-      "text": "In January-March 2026, 17% of young men+ and 13% of young women+ (15 to 29) in NL were NEET. Men+ were higher in 12 of 12 years. The youth unemployment rate shows the same direction in 2025: 18.2% for men+ and 14.5% for women+ aged 15 to 24.",
-      "source": "StatCan 37-10-0196-01; 14-10-0327-01",
-      "filters": "NEET sub-total, all education levels, 15 to 29, by gender; unemployment rate 15 to 24 by gender",
-      "calculation": "Men+ minus women+, percentage points",
-      "caveat": "The 2026 NEET gender gap (+4 pts) is outside sampling error at the 95% level. Gender categories are StatCan's Men+ and Women+ (non-binary people are distributed into these two groups for confidentiality).",
-      "follow_up": "Is the gap concentrated in particular ages (e.g. 25 to 29) or education levels, and what do young men in NL report as reasons for not working or studying?"
+      "id": "2",
+      "title": "Young men are more likely than young women to be out of work and school",
+      "short": "17% of young men vs 13% of young women. Men have been higher every year since 2015.",
+      "text": "In early 2026, 17% of young men in NL were not working or studying, compared with 13% of young women. Men have been higher every year since 2015. Unemployment shows the same pattern: 18.2% for men and 14.5% for women aged 15 to 24 in 2025.",
+      "source": "Statistics Canada, tables 37-10-0196-01 and 14-10-0327-01",
+      "filters": "Ages 15 to 29 (NEET) and 15 to 24 (unemployment), by gender",
+      "calculation": "Men minus women, in percentage points",
+      "caveat": "This year's gap (4 points) is a real difference, not sampling noise. Statistics Canada reports two gender groups, Men+ and Women+, and places non-binary people within them.",
+      "follow_up": "Is the gap mostly among older youth (25 to 29) or those without a diploma, and why are young men not working or studying?"
     },
     {
-      "id": "F3",
-      "title": "NL youth unemployment is high, but the gap with Canada narrowed mainly because Canada's rate rose",
-      "text": "Youth unemployment (15 to 24) in NL was 16.4% in 2025 vs 13.8% in Canada (+2.6 pts). In 2019 it was 17.6% vs 10.7% (+6.9 pts). Since then NL changed by -1.2 pts and Canada by +3.1 pts. Teen (15 to 19) unemployment in NL was 23.2% (19.5% nationally).",
-      "source": "StatCan 14-10-0327-01",
-      "filters": "Annual averages; total gender; 15 to 24 and 15 to 19",
-      "calculation": "Percentage-point differences between published rates",
-      "caveat": "This annual table publishes no standard errors, so the gap is described, not tested. Unemployment counts only people looking for work; it is a different measure from NEET.",
-      "follow_up": "Is the recent rise in NL teen unemployment linked to fewer entry-level or seasonal jobs, and is it visible in monthly LFS data for 2026?"
+      "id": "3",
+      "title": "Youth unemployment in NL is high, but the gap with Canada closed mostly because Canada got worse",
+      "short": "16.4% in NL vs 13.8% in Canada. Canada is up 3.1 points since 2019.",
+      "text": "16.4% of NL's 15 to 24 year olds in the labour force were unemployed in 2025, against 13.8% nationally. In 2019 the figures were 17.6% and 10.7%. NL moved -1.2 points since then, Canada +3.1. Teen unemployment (15 to 19) in NL was 23.2%.",
+      "source": "Statistics Canada, table 14-10-0327-01",
+      "filters": "Annual averages, all genders",
+      "calculation": "Difference between published rates, in percentage points",
+      "caveat": "This table has no margins of error, so the gap is described, not tested. Unemployment only counts people looking for work, so it is not the same as the NEET rate.",
+      "follow_up": "Is the rise in teen unemployment linked to fewer entry-level or seasonal jobs? Do the 2026 monthly figures show the same thing?"
     },
     {
-      "id": "F4",
-      "title": "Poverty among NL children and among people living outside a family rose after 2021",
-      "text": "Under the official poverty line (MBM 2023 base), NL children under 18 went from 6.4% in 2020 to a peak of 14.2% in 2023 and 11.2% in 2024 (Canada 11.5%). For people under 65 not living in an economic family, a group that includes many young adults living alone or with roommates, the NL rate was 35.5% in 2024 (Canada 33.3%), the highest of the four Atlantic provinces.",
-      "source": "StatCan 11-10-0135-01",
-      "filters": "Market basket measure, 2023 base; percentage of persons in low income",
+      "id": "4",
+      "title": "Child poverty in NL rose after the pandemic, and people living on their own are hit hardest",
+      "short": "11.2% of children in 2024 (peak 14.2% in 2023). 35.5% for adults living on their own.",
+      "text": "Using Canada's official poverty line, 6.4% of NL children lived in poverty in 2020. That rose to 14.2% in 2023 and was 11.2% in 2024 (Canada 11.5%). For adults under 65 who live alone or with roommates, a group with many young adults, it was 35.5% (Canada 33.3%), the highest in Atlantic Canada.",
+      "source": "Statistics Canada, table 11-10-0135-01",
+      "filters": "Market Basket Measure, 2023 base; share of people below the line",
       "calculation": "Published percentages; differences in percentage points",
-      "caveat": "No youth age band is published, so this is context, not a youth poverty rate. NL child estimates carry quality flag D ('acceptable') and earlier years E ('use with caution'). 2020-2021 were lowered by temporary pandemic benefits.",
-      "follow_up": "Can a custom CIS tabulation for ages 18 to 29 in NL be requested to measure young-adult poverty directly?"
+      "caveat": "There is no published poverty rate for youth specifically, so these groups are the closest available. NL child figures are rated 'acceptable' or 'use with caution' for reliability. Pandemic benefits lowered poverty in 2020 and 2021.",
+      "follow_up": "Could Statistics Canada provide a custom poverty estimate for 18 to 29 year olds in NL?"
     },
     {
-      "id": "F5",
-      "title": "Integrated Youth Services reached about 0.8% of NL youth aged 12 to 25 in 2025-2026",
-      "text": "CIHI reports 619 NL youth served through IYS in 2025-2026 (767 per 100,000 youth aged 12 to 25; Canada 833), with 18,552 visits (about 30 per youth served). The rate was highest at ages 18 to 21 (904 per 100,000).",
-      "source": "CIHI indicator 885 (data file, October 2026 release)",
-      "filters": "Headline rate (no breakdown) and age-group breakdown; fiscal years",
-      "calculation": "Published crude rate = youth served / youth population x 100,000 (checked)",
-      "caveat": "Use of services is not need, quality or outcome. NL coverage was partial in 2022-2023 and 2023-2024, CIHI warns that reporting practices changed in 2024-2025 and 2025-2026, and the Canada figure covers only the 8 reporting provinces.",
-      "follow_up": "How does IYS reach vary by region within NL, and what share of youth who need mental health or substance use support reach any service?"
+      "id": "5",
+      "title": "About 1 in 130 NL youth used Integrated Youth Services in 2025-2026",
+      "short": "619 young people, or 767 per 100,000 (Canada 833). Highest among 18 to 21 year olds.",
+      "text": "619 young people aged 12 to 25 in NL used Integrated Youth Services in 2025-2026, or 767 per 100,000 (Canada 833). They made 18,552 visits, about 30 each. Use was highest among 18 to 21 year olds (904 per 100,000).",
+      "source": "CIHI, Youth age 12 to 25 who accessed Integrated Youth Services (October 2026 data)",
+      "filters": "Provincial totals and age groups, fiscal years",
+      "calculation": "CIHI's rate: youth served divided by youth population, times 100,000 (checked)",
+      "caveat": "This counts who used services, not who needed them or how it went. NL's data was incomplete before 2024-25, reporting changed after that, and the Canada figure only covers 8 provinces.",
+      "follow_up": "How does use vary across regions of NL, and how many young people who need support never reach a service?"
     }
   ]
 }
