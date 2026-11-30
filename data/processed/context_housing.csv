@@ -1,0 +1,36 @@
+measure_id,source_id,measure,geography,period,age_group,value,unit,location_in_source
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2015,All ages,132511.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2016,All ages,129127.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2017,All ages,129017.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2018,All ages,122914.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2019,All ages,118759.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2020,All ages,88342.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2021,All ages,93529.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2022,All ages,105655.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2023,All ages,118329.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2024,All ages,119574.0,persons,Figure 1 text table
+shelter_users,E,Estimated people who used an emergency shelter,Canada,2025,All ages,121215.0,persons,Figure 1 text table
+shelter_youth_share,E,Youth share of shelter users,Canada,2015,13 to 24 years,17.9,percent,Demographics: Age
+shelter_youth_share,E,Youth share of shelter users,Canada,2025,13 to 24 years,10.7,percent,Demographics: Age
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2016,15 to 19 years,37.5,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2021,15 to 19 years,17.9,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2024,15 to 19 years,21.6,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2025,15 to 19 years,17.7,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2016,20 to 24 years,63.3,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2021,20 to 24 years,35.4,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2024,20 to 24 years,37.8,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2025,20 to 24 years,41.4,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2016,25 to 29 years,56.7,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2021,25 to 29 years,42.2,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2024,25 to 29 years,41.3,"per 10,000",Figure 4 text table
+shelter_rate,E,"Shelter users per 10,000 population",Canada,2025,25 to 29 years,33.1,"per 10,000",Figure 4 text table
+youth_shelter_stay,E,"Average length of stay, youth shelters",Canada,2015,Youth shelters,41.1,days,Figure 3 text table
+youth_shelter_stay,E,"Average length of stay, youth shelters",Canada,2019,Youth shelters,43.7,days,Figure 3 text table
+youth_shelter_stay,E,"Average length of stay, youth shelters",Canada,2025,Youth shelters,60.0,days,Figure 3 text table
+pit_youth_share,F,Youth share of people counted in Point-in-Time Counts,Canada (87 communities),2020-2022,13 to 24 years,12.0,percent,Survey findings
+pit_youth_pop_share,F,Youth share of population aged 13+ (2021 Census),Canada,2021,13 to 24 years,16.0,percent,Survey findings
+pit_first_before_25,F,Respondents whose first homelessness was before age 25,Canada (87 communities),2020-2022,All respondents,44.0,percent,Survey findings
+pit_youth_interpersonal,F,Youth citing interpersonal issues for most recent housing loss,Canada (87 communities),2020-2022,13 to 24 years,51.0,percent,Figure 5
+pit_older_interpersonal,F,People 25+ citing interpersonal issues for most recent housing loss,Canada (87 communities),2020-2022,25 years and over,31.0,percent,Figure 5
+pit_youth_chronic,F,Youth experiencing chronic homelessness (6+ months in past year),Canada (87 communities),2020-2022,13 to 24 years,58.0,percent,Chronic homelessness
+pit_youth_2slgbtqi,F,Youth respondents identifying as 2SLGBTQI+,Canada (87 communities),2020-2022,13 to 24 years,26.0,percent,Gender and sexual identity
