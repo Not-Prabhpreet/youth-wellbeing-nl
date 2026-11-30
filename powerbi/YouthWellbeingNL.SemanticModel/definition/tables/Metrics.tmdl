@@ -284,7 +284,7 @@ table Metrics
 			VAR y = [IYS Latest Period]
 			VAR ca = [IYS Latest Canada]
 			VAR g = [IYS Latest Gap (pts)]
-			RETURN IF(NOT ISBLANK(ca), "Canada " & FORMAT(ca, "#,0") & " | gap " & FORMAT(g, "+#,0;-#,0;0") & " pts | " & "fiscal " & FORMAT(y, "0") & "-" & FORMAT(y + 1, "0"))
+			RETURN IF(NOT ISBLANK(ca), "Canada " & FORMAT(ca, "#,0") & " | gap " & FORMAT(g, "+#,0;-#,0;0") & " per 100k | " & "fiscal " & FORMAT(y, "0") & "-" & FORMAT(y + 1, "0"))
 		lineageTag: ec3a684f-4725-5e86-8949-148f012abb13
 
 	measure 'IYS Latest Youth Served' =

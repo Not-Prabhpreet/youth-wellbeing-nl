@@ -93,7 +93,8 @@ def one(table, col, fmt):
     return f"IF(COUNTROWS({q(table)}) = 1, MAX({q(table)}[{col}]))", fmt
 
 
-def family(prefix, table, col, base, fmt, period_col="year", period_label='"Jan-Mar " & y', gap_fmt="+0.0;-0.0;0.0"):
+def family(prefix, table, col, base, fmt, period_col="year", period_label='"Jan-Mar " & y', gap_fmt="+0.0;-0.0;0.0",
+           gap_unit=" pts"):
     """Selected value, latest value, Canada benchmark, gaps and changes for one fact."""
     t = q(table)
     m = [
@@ -111,7 +112,7 @@ def family(prefix, table, col, base, fmt, period_col="year", period_label='"Jan-
         (f"{prefix} Change vs Prior (pts)", f"\nVAR a = [{base}]\nVAR b = [{prefix} Prior Period]\n"
                                             "RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b), a - b)", gap_fmt),
         (f"{prefix} Card Note", f"\nVAR y = [{prefix} Latest Period]\nVAR ca = [{prefix} Latest Canada]\nVAR g = [{prefix} Latest Gap (pts)]\n"
-                                f'RETURN IF(NOT ISBLANK(ca), "Canada " & FORMAT(ca, "{fmt}") & " | gap " & FORMAT(g, "{gap_fmt}") & " pts | " & {period_label})',
+                                f'RETURN IF(NOT ISBLANK(ca), "Canada " & FORMAT(ca, "{fmt}") & " | gap " & FORMAT(g, "{gap_fmt}") & "{gap_unit} | " & {period_label})',
          None),
     ]
     return m
@@ -145,7 +146,8 @@ def measures():
     M += family("Labour", "Labour", "value", "Labour Rate", "0.0", period_label='FORMAT(y, "0") & " annual average"')
     M += family("Low Income", "Low Income", "value_pct", "Low Income %", "0.0", period_label='FORMAT(y, "0")')
     M += family("IYS", "IYS", "rate_per_100k", "IYS Rate per 100k", "#,0", period_col="fiscal_year_start",
-                period_label='"fiscal " & FORMAT(y, "0") & "-" & FORMAT(y + 1, "0")', gap_fmt="+#,0;-#,0;0")
+                period_label='"fiscal " & FORMAT(y, "0") & "-" & FORMAT(y + 1, "0")', gap_fmt="+#,0;-#,0;0",
+                gap_unit=" per 100k")
     M += [
         ("IYS Latest Youth Served", "\nVAR y = [IYS Latest Period]\nRETURN CALCULATE([IYS Youth Served], IYS[fiscal_year_start] = y)", "#,0"),
         ("Low Income Latest Flag", "\nVAR y = [Low Income Latest Period]\n"
