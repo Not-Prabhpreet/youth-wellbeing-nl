@@ -1,0 +1,23 @@
+check,result,detail
+"fact_neet: unique at grain (geo, year, education, lfs_status, age_group, gender)",PASS,"0 duplicates, 28512 rows"
+"fact_labour: unique at grain (geo, year, age_group, gender, characteristic)",PASS,"0 duplicates, 26136 rows"
+"fact_low_income: unique at grain (geo, year, person_group, income_line)",PASS,"0 duplicates, 1584 rows"
+"fact_iys: unique at grain (geo, fiscal_year, breakdown, breakdown_value)",PASS,"0 duplicates, 372 rows"
+dim_geography: unique at grain (geo),PASS,"0 duplicates, 14 rows"
+fact_neet: value_pct within 0-100,PASS,"min 1.0, max 100.0"
+fact_labour (rates): value within 0-100,PASS,"min 3.4, max 97.4"
+fact_low_income: value_pct within 0-100,PASS,"min 2.3, max 49.8"
+fact_neet: flagged values left empty (never 0),PASS,3513 flagged rows
+fact_labour: flagged values left empty (never 0),PASS,8 flagged rows
+fact_low_income: flagged values left empty (never 0),PASS,2 flagged rows
+fact_labour: units are 'Persons in thousands' or 'Percent' only,PASS,"Percent, Persons in thousands"
+fact_neet: every geo exists in dim_geography,PASS,
+fact_labour: every geo exists in dim_geography,PASS,
+fact_low_income: every geo exists in dim_geography,PASS,
+fact_iys: every geo exists in dim_geography,PASS,
+"fact_neet (NEET 15-29, total): expected geography x year rows present",PASS,5 geos x 12 years
+fact_labour (unemployment rate 15-24): expected geography x year rows present,PASS,5 geos x 11 years
+"fact_low_income (MBM 2023 base, under 18): expected geography x year rows present",PASS,5 geos x 5 years; flagged (kept empty): Prince Edward Island 2021 too unreliable to publish
+"fact_iys: NL headline rate = youth_served / youth_population x 100,000 (+-1)",PASS,4 fiscal years
+fact_neet: unemployed + not-in-labour-force NEET = NEET sub-total (+-1 pt rounding),PASS,"2153 cells, max gap 1.0"
+reconciliation: processed values match StatCan Web Data Service,PASS,"36 vector-years compared, 0 mismatches"
