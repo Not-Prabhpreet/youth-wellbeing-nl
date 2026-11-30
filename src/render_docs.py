@@ -20,76 +20,69 @@ def links():
 
 def brief(M):
     n, lb, li, iy, h = M["neet"], M["labour"], M["low_income"], M["iys"], M["housing"]
+    a20, g = n["by_age"]["20 to 24 years"], n["gender"]
+    ch, un = li["children"], li["unattached"]
+    one_in = round(iy["nl_pop"] / iy["nl_youth"], -1)
     L = [
-        "# Youth Well-being in Newfoundland and Labrador: what public data shows",
+        "# Youth Well-being in Newfoundland and Labrador",
         "",
-        f"*Research brief, {M.get('generated', '30 November 2026')}. Independent portfolio project using public aggregate "
-        "data only; not commissioned by or affiliated with Choices for Youth or Becket.*",
+        "*Research brief, November 2026. An independent project using public data. "
+        "Not affiliated with any organization.*",
         "",
-        "## Purpose",
+        "## What I looked at",
         "",
-        "To describe, for a non-technical nonprofit evaluation team, how youth employment, education participation and "
-        "economic vulnerability in Newfoundland and Labrador (NL) have changed, how NL compares with Canada and the other "
-        "Atlantic provinces, and what public data can and cannot say about youth housing instability and access to "
-        "integrated support services. Population trends here do not measure the impact of any program.",
-        "",
-        "## Method",
-        "",
-        "Four official tables were downloaded unchanged (StatCan 37-10-0196-01, 14-10-0327-01, 11-10-0135-01; CIHI "
-        "indicator 885) and cleaned with a Python pipeline that keeps published age and gender labels, quality flags and "
-        "suppressed values (left blank, never zero). National shelter and Point-in-Time figures were transcribed with "
-        "citations as context. 22 automated checks cover keys, ranges, coverage and flags, and a sample of 36 values was "
-        "reconciled against StatCan's Web Data Service with no mismatches. Gaps are percentage points (pts) between rates "
-        "with the same definition, period, age band and gender; no rates are averaged across provinces or overlapping "
-        "ages. NEET gaps are tested with StatCan's standard errors (95%); labour force gaps are described only, because "
-        "that table publishes no standard errors.",
+        "How young people in NL are doing on work, school, income and support services, and how that compares "
+        "with Canada and the other Atlantic provinces. I used Statistics Canada tables on the Labour Force Survey "
+        "and the Canadian Income Survey, and CIHI data on Integrated Youth Services. Each number is the latest "
+        "year its source publishes, so the years differ between sections.",
         "",
         "## Findings",
         "",
-    ]
-    for f in M["findings"]:
-        L += [f"**{f['id']}. {f['title']}.** {f['text']}", "",
-              f"*Caveat:* {f['caveat']} *Source:* {f['source']}.", ""]
-    L += [
-        "## Follow-up research questions",
+        f"**1. More young people are out of work and school in NL, but the gap has halved.** "
+        f"In early {n['latest_year']}, {n['nl']:.0f}% of 15 to 29 year olds in NL were not working, studying or in "
+        f"training, against {n['ca']:.0f}% across Canada. In 2019 the gap was {n['gap_pre']['diff_pts']:.0f} points. "
+        f"It is widest at ages 20 to 24 ({a20['nl']:.0f}% vs {a20['ca']:.0f}%). These are January to March figures, "
+        "so summer work isn't counted.",
         "",
-    ]
-    for f in M["findings"]:
-        L.append(f"- {f['follow_up']}")
-    L += [
+        f"**2. Young men are more likely to be out of work and school.** "
+        f"{g['men']:.0f}% of young men and {g['women']:.0f}% of young women in NL were in this group, and men have "
+        f"been higher every year since 2015. Youth unemployment shows the same pattern ({lb['ur_men']}% vs "
+        f"{lb['ur_women']}%).",
         "",
-        "## Limitations and data gaps",
+        f"**3. Youth unemployment is still high, but the gap closed because Canada's rose.** "
+        f"{lb['ur_nl']}% of NL's 15 to 24 year olds in the labour force were unemployed in {lb['latest_year']}, "
+        f"against {lb['ur_ca']}% nationally. In 2019 it was {lb['ur_nl_pre']}% vs {lb['ur_ca_pre']}%. "
+        f"NL barely moved while Canada went up. Teen unemployment in NL was {lb['teen_ur_nl']}%.",
         "",
-        f"- **Youth poverty:** the annual low-income table has no youth age band (closest: under 18, 18 to 64), and NL "
-        f"estimates carry quality flags C to E.",
-        f"- **Housing instability:** no NL youth homelessness estimate is published in the federal shelter or "
-        f"Point-in-Time snapshots. Nationally, youth were {h['youth_share_2025']}% of shelter users in 2025 and "
-        f"{h['pit_first_before_25']}% of Point-in-Time respondents first became homeless before 25, but hidden "
-        "homelessness (couch surfing), common among youth, is largely missed by both methods.",
-        f"- **Services:** CIHI counts service use, not need, quality or outcomes; NL coverage was partial before "
-        f"2024-2025 and reporting practices changed after. The Canada rate covers {len(iy['reporting_jurisdictions'])} "
-        "reporting provinces only.",
-        "- **Timing and precision:** NEET rates are January-March averages rounded to whole percents; small provinces "
-        "have wide sampling error.",
-        "- **Aggregate data:** none of these figures describe individuals or show causes.",
+        f"**4. Child poverty rose after the pandemic.** "
+        f"Using Canada's official poverty line, {ch['nl_first']}% of NL children were below it in {ch['first_year']}, "
+        f"rising to {ch['nl_peak']['value']}% in {ch['nl_peak']['year']} and {ch['nl']}% in {ch['latest_year']} "
+        f"(Canada {ch['ca']}%). For adults under 65 living alone or with roommates it was {un['nl']}%, the highest "
+        "in Atlantic Canada. There is no published poverty rate for youth, and the NL child figures have a wide "
+        "margin of error.",
         "",
-        "## References",
+        f"**5. About 1 in {one_in:.0f} young people used Integrated Youth Services.** "
+        f"{iy['nl_youth']:,} people aged 12 to 25 in NL used them in {iy['latest_fy']}, or {iy['nl_rate']:.0f} per "
+        f"100,000 (Canada {iy['ca_rate']:.0f}). Use was highest at ages 18 to 21. This counts who used services, "
+        "not who needed them, and NL's data was incomplete before 2024-25.",
         "",
-        "- Statistics Canada. Table 37-10-0196-01, Percentage of 15- to 29-year-olds in education and not in education by "
-        "labour force status... (retrieved 30 Nov 2026). https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710019601",
-        "- Statistics Canada. Table 14-10-0327-01, Labour force characteristics by gender and detailed age group, annual. "
-        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410032701",
-        "- Statistics Canada. Table 11-10-0135-01, Low income statistics by age, gender and economic family type. "
-        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110013501",
-        "- Canadian Institute for Health Information. Youth age 12 to 25 who accessed Integrated Youth Services "
-        "(indicator data file, Oct 2026). https://www.cihi.ca/en/indicators/youth-age-12-to-25-who-accessed-integrated-"
-        "youth-services-for-mental-health-substance-use-and-well",
-        "- Housing, Infrastructure and Communities Canada. Homelessness data snapshot: The National Shelter Study 2025 "
-        "Update. https://housing-infrastructure.canada.ca/homelessness-sans-abri/reports-rapports/data-shelter-2025-"
-        "donnees-refuge-eng.html",
-        "- Housing, Infrastructure and Communities Canada. Homelessness Data Snapshot: Youth homelessness in Canada. "
-        "https://housing-infrastructure.canada.ca/homelessness-sans-abri/reports-rapports/youth-homelessness-2024-"
-        "itinerance-jeunes-eng.html",
+        "## Gaps in the data",
+        "",
+        "No housing or homelessness figures are published for NL youth. Canada-wide shelter data and street counts "
+        "miss most young people who couch surf. The poverty table has no youth age group, and the service data "
+        "can't tell us about unmet need.",
+        "",
+        "## Questions worth following up",
+        "",
+        "- Of the young people out of work and school, how many are looking for work and how many aren't, and why?",
+        "- Could Statistics Canada provide a poverty estimate for 18 to 29 year olds in NL?",
+        "- How does use of youth services vary across regions of the province?",
+        "",
+        "## Sources",
+        "",
+        "Statistics Canada tables 37-10-0196-01, 14-10-0327-01 and 11-10-0135-01. CIHI, Youth age 12 to 25 who "
+        "accessed Integrated Youth Services (2026). Housing, Infrastructure and Communities Canada, National "
+        "Shelter Study 2025. Code and data: github.com/Not-Prabhpreet/youth-wellbeing-nl",
     ]
     return "\n".join(L) + "\n"
 
@@ -133,8 +126,8 @@ def md_to_html(md, title):
             out.append(f"<h1>{esc[2:]}</h1>")
         elif line.strip():
             out.append(f"<p>{esc}</p>")
-    css = ("@page{size:Letter;margin:13mm 14mm}body{font:8.6pt/1.33 'Segoe UI',sans-serif;color:#0b0b0b}"
-           "h1{font-size:14pt;color:#1F3A5F;margin:0 0 4px}h2{font-size:10pt;color:#1F3A5F;margin:8px 0 2px;"
+    css = ("@page{size:Letter;margin:13mm 14mm}body{font:10pt/1.45 'Segoe UI',sans-serif;color:#0b0b0b}"
+           "h1{font-size:16pt;color:#1F3A5F;margin:0 0 4px}h2{font-size:11.5pt;color:#1F3A5F;margin:8px 0 2px;"
            "border-bottom:1px solid #e6e4df}p{margin:3px 0}ul{margin:2px 0;padding-left:16px}li{margin:1px 0}"
            "a{color:#2a78d6;word-break:break-all}")
     return f"<!doctype html><html><head><meta charset='utf-8'><title>{title}</title><style>{css}</style></head><body>" \
