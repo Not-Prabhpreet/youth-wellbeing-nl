@@ -1,0 +1,365 @@
+{
+  "focus": "Newfoundland and Labrador",
+  "benchmark": "Canada",
+  "pre_pandemic_year": 2019,
+  "neet": {
+    "latest_year": 2026,
+    "period_label": "January-March 2026",
+    "age": "15 to 29",
+    "nl": 15.0,
+    "ca": 12.0,
+    "nl_se": 1.0,
+    "nl_pre": 17.0,
+    "ca_pre": 11.0,
+    "gap_latest": {
+      "diff_pts": 3.0,
+      "se": 1.02,
+      "ci95": [
+        1.0,
+        5.0
+      ],
+      "significant_95": true
+    },
+    "gap_pre": {
+      "diff_pts": 6.0,
+      "se": 1.73,
+      "ci95": [
+        2.6,
+        9.4
+      ],
+      "significant_95": true
+    },
+    "nl_change_since_pre": {
+      "diff_pts": -2.0,
+      "se": 1.97,
+      "ci95": [
+        -5.9,
+        1.9
+      ],
+      "significant_95": false
+    },
+    "nl_peak": {
+      "year": 2017,
+      "value": 21.0
+    },
+    "nl_years_above_ca": 12,
+    "years": 12,
+    "atlantic_latest": {
+      "NL": 15.0,
+      "PE": 12.0,
+      "NS": 12.0,
+      "NB": 13.0,
+      "Canada": 12.0
+    },
+    "rounding_note": "Published to the nearest whole percent.",
+    "by_age": {
+      "15 to 19 years": {
+        "nl": 8.0,
+        "ca": 7.0,
+        "gap": {
+          "diff_pts": 1.0,
+          "se": 1.33,
+          "ci95": [
+            -1.6,
+            3.6
+          ],
+          "significant_95": false
+        },
+        "nl_avg_2015_on": 8.1
+      },
+      "20 to 24 years": {
+        "nl": 21.0,
+        "ca": 12.0,
+        "gap": {
+          "diff_pts": 9.0,
+          "se": 2.24,
+          "ci95": [
+            4.6,
+            13.4
+          ],
+          "significant_95": true
+        },
+        "nl_avg_2015_on": 19.5
+      },
+      "25 to 29 years": {
+        "nl": 16.0,
+        "ca": 15.0,
+        "gap": {
+          "diff_pts": 1.0,
+          "se": 1.77,
+          "ci95": [
+            -2.5,
+            4.5
+          ],
+          "significant_95": false
+        },
+        "nl_avg_2015_on": 22.3
+      }
+    },
+    "gender": {
+      "men": 17.0,
+      "women": 13.0,
+      "gap": {
+        "diff_pts": 4.0,
+        "se": 1.98,
+        "ci95": [
+          0.1,
+          7.9
+        ],
+        "significant_95": true
+      },
+      "years_men_higher": 12,
+      "years": 12,
+      "ca_men": 13.0,
+      "ca_women": 10.0
+    },
+    "composition": {
+      "nl_unemployed": 7.0,
+      "nl_not_in_lf": 8.0,
+      "ca_unemployed": 5.0,
+      "ca_not_in_lf": 7.0
+    }
+  },
+  "labour": {
+    "latest_year": 2025,
+    "age": "15 to 24",
+    "ur_nl": 16.4,
+    "ur_ca": 13.8,
+    "ur_gap": 2.6,
+    "ur_nl_pre": 17.6,
+    "ur_ca_pre": 10.7,
+    "ur_gap_pre": 6.9,
+    "ur_nl_change_pre": -1.2,
+    "ur_ca_change_pre": 3.1,
+    "ur_nl_low": {
+      "year": 2024,
+      "value": 14.2
+    },
+    "ur_ca_2023": 10.7,
+    "ur_nl_2023": 14.6,
+    "er_nl": 51.1,
+    "er_ca": 54.3,
+    "pr_nl": 61.2,
+    "pr_ca": 63.0,
+    "ur_men": 18.2,
+    "ur_women": 14.5,
+    "ur_years_men_higher": 11,
+    "ur_years": 11,
+    "teen_ur_nl": 23.2,
+    "teen_ur_ca": 19.5,
+    "atlantic_ur": {
+      "NL": 16.4,
+      "PE": 10.9,
+      "NS": 13.0,
+      "NB": 14.9,
+      "Canada": 13.8
+    },
+    "pop_nl_15_24_thousands": 57.7
+  },
+  "low_income": {
+    "line": "Market Basket Measure, 2023 base",
+    "children": {
+      "group": "Persons under 18 years",
+      "latest_year": 2024,
+      "nl": 11.2,
+      "ca": 11.5,
+      "nl_flag": "D",
+      "first_year": 2020,
+      "nl_first": 6.4,
+      "nl_flag_first": "E",
+      "nl_peak": {
+        "year": 2023,
+        "value": 14.2
+      },
+      "atlantic": {
+        "NL": 11.2,
+        "PE": 11.1,
+        "NS": 11.4,
+        "NB": 11.7,
+        "Canada": 11.5
+      }
+    },
+    "adults": {
+      "group": "Persons 18 to 64 years",
+      "latest_year": 2024,
+      "nl": 12.8,
+      "ca": 12.6,
+      "nl_flag": "C",
+      "first_year": 2020,
+      "nl_first": 8.0,
+      "nl_flag_first": "D",
+      "nl_peak": {
+        "year": 2023,
+        "value": 13.1
+      },
+      "atlantic": {
+        "NL": 12.8,
+        "PE": 11.6,
+        "NS": 12.9,
+        "NB": 11.4,
+        "Canada": 12.6
+      }
+    },
+    "unattached": {
+      "group": "Non-seniors not in an economic family",
+      "latest_year": 2024,
+      "nl": 35.5,
+      "ca": 33.3,
+      "nl_flag": "C",
+      "first_year": 2020,
+      "nl_first": 23.8,
+      "nl_flag_first": "D",
+      "nl_peak": {
+        "year": 2023,
+        "value": 36.6
+      },
+      "atlantic": {
+        "NL": 35.5,
+        "PE": 29.4,
+        "NS": 32.5,
+        "NB": 30.4,
+        "Canada": 33.3
+      }
+    },
+    "all": {
+      "group": "All persons",
+      "latest_year": 2024,
+      "nl": 10.4,
+      "ca": 11.0,
+      "nl_flag": "B",
+      "first_year": 2020,
+      "nl_first": 6.6,
+      "nl_flag_first": "D",
+      "nl_peak": {
+        "year": 2023,
+        "value": 11.3
+      },
+      "atlantic": {
+        "NL": 10.4,
+        "PE": 10.0,
+        "NS": 10.9,
+        "NB": 9.9,
+        "Canada": 11.0
+      }
+    }
+  },
+  "iys": {
+    "latest_fy": "2025-2026",
+    "nl_rate": 767.0,
+    "ca_rate": 833.0,
+    "nl_youth": 619,
+    "nl_pop": 80694,
+    "nl_visits": 18552,
+    "nl_sites_operational": 1,
+    "ca_sites_operational": 99,
+    "nl_coverage": "Complete data coverage",
+    "nl_series": {
+      "2022-2023": {
+        "rate": 603.0,
+        "youth": 477,
+        "visits": 9676,
+        "coverage": "Partial data coverage"
+      },
+      "2023-2024": {
+        "rate": 984.0,
+        "youth": 777,
+        "visits": 14523,
+        "coverage": "Partial data coverage"
+      },
+      "2024-2025": {
+        "rate": 818.0,
+        "youth": 659,
+        "visits": 20654,
+        "coverage": "Complete data coverage"
+      },
+      "2025-2026": {
+        "rate": 767.0,
+        "youth": 619,
+        "visits": 18552,
+        "coverage": "Complete data coverage"
+      }
+    },
+    "nl_by_age": {
+      "12 to 14": 512.0,
+      "15 to 17": 561.0,
+      "18 to 21": 904.0,
+      "22 to 25": 696.0
+    },
+    "reporting_jurisdictions": [
+      "BC",
+      "MB",
+      "NB",
+      "NL",
+      "NS",
+      "ON",
+      "QC",
+      "SK"
+    ],
+    "visits_per_youth_nl": 30.0
+  },
+  "housing": {
+    "shelter_users_2025": 121215,
+    "shelter_users_2019": 118759,
+    "youth_share_2015": 17.9,
+    "youth_share_2025": 10.7,
+    "youth_stay_2015": 41.1,
+    "youth_stay_2025": 60.0,
+    "pit_first_before_25": 44,
+    "pit_youth_interpersonal": 51,
+    "pit_older_interpersonal": 31,
+    "pit_youth_share": 12,
+    "nl_estimate": null
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "title": "NL's NEET rate is still above Canada's, but the gap is smaller than before the pandemic",
+      "text": "In January-March 2026, 15% of NL youth aged 15 to 29 were not in employment, education or training, against 12% nationally: a gap of +3 pts (95% interval +1.0 to +5.0). In 2019 the gap was +6 pts (17% vs 11%). NL was above Canada in 12 of 12 years since 2015. The difference is largest at ages 20 to 24 (21% vs 12%), the only published age band where it is outside sampling error this year.",
+      "source": "StatCan 37-10-0196-01",
+      "filters": "Total, all education levels; NEET sub-total; 15 to 29; total gender; January-March average",
+      "calculation": "NL minus Canada, percentage points; 95% interval = diff +- 1.96 x sqrt(SE_NL^2 + SE_CA^2)",
+      "caveat": "NL's own change since 2019 (-2 pts) is within sampling error. Rates are rounded to whole percents and cover January-March only, so they miss summer work.",
+      "follow_up": "Which NEET youth in NL are looking for work and which are outside the labour force (caregiving, illness or disability, discouragement), and does that mix differ by region of the province?"
+    },
+    {
+      "id": "F2",
+      "title": "Young men in NL are more often NEET than young women, in every year since 2015",
+      "text": "In January-March 2026, 17% of young men+ and 13% of young women+ (15 to 29) in NL were NEET. Men+ were higher in 12 of 12 years. The youth unemployment rate shows the same direction in 2025: 18.2% for men+ and 14.5% for women+ aged 15 to 24.",
+      "source": "StatCan 37-10-0196-01; 14-10-0327-01",
+      "filters": "NEET sub-total, all education levels, 15 to 29, by gender; unemployment rate 15 to 24 by gender",
+      "calculation": "Men+ minus women+, percentage points",
+      "caveat": "The 2026 NEET gender gap (+4 pts) is outside sampling error at the 95% level. Gender categories are StatCan's Men+ and Women+ (non-binary people are distributed into these two groups for confidentiality).",
+      "follow_up": "Is the gap concentrated in particular ages (e.g. 25 to 29) or education levels, and what do young men in NL report as reasons for not working or studying?"
+    },
+    {
+      "id": "F3",
+      "title": "NL youth unemployment is high, but the gap with Canada narrowed mainly because Canada's rate rose",
+      "text": "Youth unemployment (15 to 24) in NL was 16.4% in 2025 vs 13.8% in Canada (+2.6 pts). In 2019 it was 17.6% vs 10.7% (+6.9 pts). Since then NL changed by -1.2 pts and Canada by +3.1 pts. Teen (15 to 19) unemployment in NL was 23.2% (19.5% nationally).",
+      "source": "StatCan 14-10-0327-01",
+      "filters": "Annual averages; total gender; 15 to 24 and 15 to 19",
+      "calculation": "Percentage-point differences between published rates",
+      "caveat": "This annual table publishes no standard errors, so the gap is described, not tested. Unemployment counts only people looking for work; it is a different measure from NEET.",
+      "follow_up": "Is the recent rise in NL teen unemployment linked to fewer entry-level or seasonal jobs, and is it visible in monthly LFS data for 2026?"
+    },
+    {
+      "id": "F4",
+      "title": "Poverty among NL children and among people living outside a family rose after 2021",
+      "text": "Under the official poverty line (MBM 2023 base), NL children under 18 went from 6.4% in 2020 to a peak of 14.2% in 2023 and 11.2% in 2024 (Canada 11.5%). For people under 65 not living in an economic family, a group that includes many young adults living alone or with roommates, the NL rate was 35.5% in 2024 (Canada 33.3%), the highest of the four Atlantic provinces.",
+      "source": "StatCan 11-10-0135-01",
+      "filters": "Market basket measure, 2023 base; percentage of persons in low income",
+      "calculation": "Published percentages; differences in percentage points",
+      "caveat": "No youth age band is published, so this is context, not a youth poverty rate. NL child estimates carry quality flag D ('acceptable') and earlier years E ('use with caution'). 2020-2021 were lowered by temporary pandemic benefits.",
+      "follow_up": "Can a custom CIS tabulation for ages 18 to 29 in NL be requested to measure young-adult poverty directly?"
+    },
+    {
+      "id": "F5",
+      "title": "Integrated Youth Services reached about 0.8% of NL youth aged 12 to 25 in 2025-2026",
+      "text": "CIHI reports 619 NL youth served through IYS in 2025-2026 (767 per 100,000 youth aged 12 to 25; Canada 833), with 18,552 visits (about 30 per youth served). The rate was highest at ages 18 to 21 (904 per 100,000).",
+      "source": "CIHI indicator 885 (data file, October 2026 release)",
+      "filters": "Headline rate (no breakdown) and age-group breakdown; fiscal years",
+      "calculation": "Published crude rate = youth served / youth population x 100,000 (checked)",
+      "caveat": "Use of services is not need, quality or outcome. NL coverage was partial in 2022-2023 and 2023-2024, CIHI warns that reporting practices changed in 2024-2025 and 2025-2026, and the Canada figure covers only the 8 reporting provinces.",
+      "follow_up": "How does IYS reach vary by region within NL, and what share of youth who need mental health or substance use support reach any service?"
+    }
+  ]
+}
